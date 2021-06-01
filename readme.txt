@@ -3,7 +3,8 @@ Contributors: fahadmahmood
 Tags: coming soon, coming soon page, woocommerce, products
 Requires at least: 3.0
 Tested up to: 5.7
-Stable tag: 1.3.1
+Stable tag: 1.3.2
+Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Woo Coming Soon is a great plugin to sell your products like courses and online classes with partial payments or deposits. Your audience will be really happy with this.
@@ -28,6 +29,25 @@ woocommerce, products, sales, checkout, cart, shop, add to cart, loop page
 = Video Tutorial =
 [youtube https://youtu.be/Xv_Ct4yBafw]
 
+= New Installations =
+
+Method-A:
+
+1. Go to your wordpress admin "yoursite.com/wp-admin"
+
+2. Login and then access "yoursite.com/wp-admin/plugin-install.php?tab=upload
+
+3. Upload and activate this plugin
+
+4. Now you can see a coming soon button on product (add/edit) page
+
+
+Method-B:
+
+1.	Download the Woo Coming Soon installation package and extract the files on your computer. 
+2.	Create a new directory named `Woo Coming Soon` in the `wp-content/plugins` directory of your WordPress installation. Use an FTP or SFTP client to upload the contents of your woo-coming-soon archive to the new directory that you just created on your web host.	
+3.	Log in to the WordPress Dashboard and activate the Woo Coming Soon plugin.
+4.	Once the plugin is activated, you can see a coming soon button on product (add/edit) page.
 
 == Installation ==
 To use Woo Coming Soon, you will need:
@@ -61,33 +81,20 @@ This plugin helps you to display coming soon products in your store.
 
 = Does it work with WooCommerce Products stock value? =
 This option will change coming soon status based on stock availability. For example, if Stock based availability is set to 5. So, when the product stock will be 5, Coming Soon message will be displayed on product page.
+[youtube https://youtu.be/00hCYDJ4wA4]
 
 = How to style a Coming Soon message? =
 There is a default style provided on the settings page. You can make changes in default style or can write your own CSS.
 
 [youtube https://youtu.be/ECtI-V82Wjs]
 
-= New Installations =
-
-Method-A:
-
-1. Go to your wordpress admin "yoursite.com/wp-admin"
-
-2. Login and then access "yoursite.com/wp-admin/plugin-install.php?tab=upload
-
-3. Upload and activate this plugin
-
-4. Now you can see a coming soon button on product (add/edit) page
 
 
-Method-B:
 
-1.	Download the Woo Coming Soon installation package and extract the files on your computer. 
-2.	Create a new directory named `Woo Coming Soon` in the `wp-content/plugins` directory of your WordPress installation. Use an FTP or SFTP client to upload the contents of your woo-coming-soon archive to the new directory that you just created on your web host.	
-3.	Log in to the WordPress Dashboard and activate the Woo Coming Soon plugin.
-4.	Once the plugin is activated, you can see a coming soon button on product (add/edit) page.
 
 == Changelog ==
+= 1.3.2 =
+* Compatbility with Chameleon added. [Thanks to Team Ibulb Work]
 = 1.3.1 =
 * Assets updated and UI improved. [Thanks to Team GP Themes]
 = 1.3.0 =
@@ -133,7 +140,10 @@ Method-B:
 = 1.1.0 =
 * Sanitized input and fixed direct file access issues.
 
+
 == Upgrade Notice ==
+= 1.3.2 =
+Compatbility with Chameleon added.
 = 1.3.1 =
 Assets updated and UI improved.
 = 1.3.0 =

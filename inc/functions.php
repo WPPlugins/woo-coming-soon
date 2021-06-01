@@ -333,11 +333,21 @@
 		include($woo_cs_dir.'inc/woo_cs_settings.php');	
 	}
 	
+	function woo_cs_general(){ 		
+		global $wpdb, $woo_cs_dir; 
+		//echo $woo_cs_dir;exit;
+		include($woo_cs_dir.'inc/woo_cs_general.php');	
+	}	
+	
 	function woo_cs_admin_menu(){
 		
 		global $woo_cs_data;
 		//pree($woo_cs_data);
 		add_submenu_page('woocommerce', $woo_cs_data['Name'], $woo_cs_data['Name'], 'manage_woocommerce', 'woo_cs_settings', 'woo_cs_settings');
+		
+		$title = trim(str_replace(array('Woo', 'Pro'), '', $woo_cs_data['Name']));
+		
+		add_options_page($title, $title, 'activate_plugins', 'woo_cs_general', 'woo_cs_general');
 
 	}
 	function woo_cs_settings_update(){
@@ -364,7 +374,14 @@
 	function woo_cs_admin_scripts(){
 		global $woo_cs_url, $post_type;
 
+		
 		wp_enqueue_style( 'woo-coming-soon', $woo_cs_url.'css/admin-styles.css?t='.time(), array(), true );
+
+		if(isset($_GET['page']) && $_GET['page'] == 'woo_cs_general'){
+
+			wp_enqueue_media();
+			
+		}
 
 		if($post_type == 'product'){
 
@@ -593,5 +610,236 @@
 		}
 	}
 
+	if(!function_exists('woo_cs_function_frontend')){
+
+		function woo_cs_function_frontend(){
+			// echo 'hello';
+			global $wpc_dir, $wpc_url,  $woo_cs_all_plugins, $woo_cs_plugins_activated, $wpc_assets_loaded;
+
+			$coming_soon_content = '';
+
+			if(!array_key_exists('chameleon/index.php', $woo_cs_all_plugins)){
+
+			}elseif(!in_array('chameleon/index.php', $woo_cs_plugins_activated)){
+				
+			}else{
+
+
+				
+				$short = 'cs';
+				$wp_chameleon = get_option( 'wp_chameleon', array());
+				$wp_chameleon_background = get_option( 'wp_chameleon_background', array());
+				$cs_assets = array_key_exists($short, $wpc_assets_loaded) ? $wpc_assets_loaded[$short] : array();
+	
+				$wp_chameleon = (is_array($wp_chameleon) ? $wp_chameleon : array());
+				$wp_chameleon_background = (is_array($wp_chameleon_background) ? $wp_chameleon_background : array());
+
+
+				$cs_settings = (array_key_exists($short, $wp_chameleon) ? $wp_chameleon[$short] : array());
+				$cs_background = (array_key_exists($short, $wp_chameleon_background) ? $wp_chameleon_background[$short] : array());
+
+				$selected_style = '';
+
+				if(!empty($cs_settings)){
+					foreach ($cs_settings as $style_key => $style_value) {
+						# code...
+
+						if(is_array($style_value) && in_array('enabled', $style_value)){
+							$selected_style = $style_key;
+
+							break;
+						}
+					}
+				}
+
+				
+
+				if($selected_style && file_exists($wpc_dir)){
+
+					// pree($wpc_dir);
+
+					
+
+
+				
+					$current_background = (array_key_exists($selected_style, $cs_background) ? $cs_background[$selected_style] : '');
+
+					$current_bg_url = ($current_background ? wp_get_attachment_url($current_background) : '') ;
+
+					$wpc_dir = str_replace('\\', '/', $wpc_dir);
+					
+					$current_cs_dir = $wpc_dir."assets/$short/$selected_style/";
+
+					$wpc_asset_url = str_replace($wpc_dir, $wpc_url, $current_cs_dir);
+
+
+					$current_cs_dir = str_replace('\\', '/', $current_cs_dir);
+					$current_cs_index = $current_cs_dir."index.html";
+					$selected_style_asset = array_key_exists($selected_style, $cs_assets) ? $cs_assets[$selected_style] : array();
+					
+					if(file_exists($current_cs_index)){
+						$coming_soon_content = file_get_contents($current_cs_index);
+					}
+
+
+
+					if(!empty($selected_style_asset)){
+						foreach ($selected_style_asset as $asset_key => $asset_array) {
+							# code...
+
+							if(!empty($asset_array)){
+								foreach ($asset_array as $single_asset_key => $single_asset) {
+									# code...
+
+									$single_asset = str_replace('\\', '/', $single_asset);
+									$base_asset_url = str_replace($wpc_dir, $wpc_url, $single_asset);
+									$base_asset = str_replace($current_cs_dir, '', $single_asset);
+
+
+									$search_array = array(
+										'href="'.$base_asset.'"',
+										'src="'.$base_asset.'"',
+										"url('$base_asset')",
+
+									);
+
+									$replace_array = array(
+										'href="'.$base_asset_url.'"',
+										'src="'.$base_asset_url.'"',
+										"url('$base_asset_url')",
+									);
+
+									foreach ($search_array as $search_key => $search_value) {
+										# code...
+										$coming_soon_content = str_replace($search_value, $replace_array[$search_key], $coming_soon_content);								
+									}
+
+
+								}
+							}
+						}
+					}
+
+					$script = "
+			
+					<script>
+	
+						$(document).ready(function(){
+	
+							var all_images = $('img');
+	
+							$.each(all_images, function(){
+	
+								var src = $(this).attr('src');
+								$(this).attr('src', '$wpc_asset_url'+src);
+	
+							});
+							
+						});
+	
+					</script>
+								
+				";
+	
+				if($current_bg_url){
+	
+					$script .= '
+					
+						<style type="text/css">
+	
+							body{
+								background: url("'.$current_bg_url.'");
+								background-size: 100% 100%;
+								background-repeat: no-repeat;
+							}
+	
+							.main{
+								background-image: url("'.$current_bg_url.'") !important;
+								background-size: 100% 100%;
+								background-repeat: no-repeat;
+								
+							}
+	
+						</style>
+					
+					';
+	
+				}
+	
+				$script .= "</html>";
+	
+				$coming_soon_content = str_replace('</html>', $script, $coming_soon_content);
+
+					 
+				}
+
+			}		
+	
+
+			return $coming_soon_content;
+
+		}
+	}
+
+	if(!function_exists('woo_cs_render_home_file')){
+		function woo_cs_render_home_file(){
+			global $woo_cs_dir;
+			$cs_index_file = $woo_cs_dir.'inc/templates/index.php'; 
+			$cs_actual_index_file = $woo_cs_dir.'inc/templates/actual_index.php'; 
+	
+			$home_dir = get_home_path();
+	
+			$home_file = $home_dir.'index.php';
+			if(file_exists($home_file) && file_exists($cs_index_file)){
+	
+				$home_file_content = file_get_contents($home_file);
+				$cs_file_content = file_get_contents($cs_index_file);
+	
+				$cs_reg = '/\$woo_cs_function_frontend/';
+				$is_home_with_cs = preg_match($cs_reg, $home_file_content);
+	
+				if(!$is_home_with_cs){
+	
+					copy($home_file, $cs_actual_index_file);
+					file_put_contents($home_file, $cs_file_content);
+	
+				}	
+				
+			}
+		}
+	}
+
+
+	add_action('init', function(){
+		// return;
+		// $wp_chameleon = get_option( 'wp_chameleon');
+		// pree($wp_chameleon);
+
+		// exit;
+
+	});
+	
+	function woo_cs_demo_styles(){
+		$remote_demo = 'https://androidbubble.com/html/';
+		global $woo_cs_dir, $woo_cs_url;
+		$demo_dir = $woo_cs_dir.'img/cs/';
+		//pree($demo_dir);
+		$ret = '<div class="alert alert-warning mt-3 d-inline-block float-left w-100" role="alert">'.__('Please install/activate WordPress Plugin Chameleon to use the following coming soon pages?', 'woo-coming-soon').'</div><ul class="woo_cs_demo_pages">';
+		if ($handle = opendir($demo_dir)) {
+			while (false !== ($entry = readdir($handle))) {
+				if ($entry != "." && $entry != "..") {
+					$ret .= '<li><a href="'.$remote_demo.str_replace(array('.jpg', '.png', '.gif'), '', $entry).'" target="_blank"><img src="'.$woo_cs_url.'img/cs/'.$entry.'" /></a></li>';
+				}
+			}
+			closedir($handle);
+		}
+		$ret .= '</ul>
+  <div class="alert alert-secondary d-inline-block mt-3 w-100" role="alert">
+ '.__('WordPress Plugin Chameleon is safe to use and it is compatbile with Coming Soon plugin.', 'woo-coming-soon').'
+</div>
+';
+		
+		return $ret;
+	}
 	
 	
