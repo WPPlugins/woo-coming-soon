@@ -13,7 +13,7 @@
 
 <div class="wrap woo_cs_settings">
 
-<div id="icon-options-general"><br></div><h2><span class="dashicons-before dashicons-backup"></span>&nbsp;<?php echo trim(str_replace('Woo', '', $woo_cs_data['Name'])); ?> (<?php echo $woo_cs_data['Version']; ?>)<?php echo ($woo_cs_pro?' '.'Pro':''); ?> - <?php _e('Settings', 'woo-coming-soon'); ?>
+<div id="icon-options-general"><br></div><h2><i class="fas fa-road"></i>&nbsp;<?php echo trim(str_replace('Woo', '', $woo_cs_data['Name'])); ?> (<?php echo $woo_cs_data['Version']; ?>)<?php echo ($woo_cs_pro?' '.'Pro':''); ?> - <?php _e('Settings', 'woo-coming-soon'); ?>
 
 
 </h2>
@@ -68,6 +68,7 @@
                                         <select name="cs_style" id="cs_styles" class="wcs_style">
                                             <option value=""><?php _e('Default (LIVE Website)','woo-coming-soon'); ?></option>
                                             <?php
+											$remote_demo = 'https://androidbubble.com/html/';
                                             foreach($wpc_assets_loaded[$short] as $style_name=>$style_data){
 												
 												// pree($short);
@@ -92,7 +93,7 @@
 												$style_data['images']['screenshot'] = isset($style_data['images']['screenshot'])?$style_data['images']['screenshot']:$style_data['images']['thumb'];
 
                                                 ?>
-                                                <option data-attachment="<?php echo $current_background; ?>" data-bg="<?php echo $bg_url; ?>" data-preview="<?php echo isset($style_data['images']['screenshot'])?str_replace($wpc_dir, $wpc_url, $style_data['images']['screenshot']):''; ?>" value="<?php echo $style_name; ?>" <?php selected( $style_name, $selected ); ?>><?php echo ucwords(str_replace(array('_', '-'), ' ', $style_name)); ?></option>
+                                                <option data-demo="<?php echo $remote_demo.str_replace(array('.jpg', '.png', '.gif'), '', $style_name); ?>" data-attachment="<?php echo $current_background; ?>" data-bg="<?php echo $bg_url; ?>" data-preview="<?php echo isset($style_data['images']['screenshot'])?str_replace($wpc_dir, $wpc_url, $style_data['images']['screenshot']):''; ?>" value="<?php echo $style_name; ?>" <?php selected( $style_name, $selected ); ?>><?php echo ucwords(str_replace(array('_', '-'), ' ', $style_name)); ?></option>
                                                 <?php
                                             }
 
@@ -199,7 +200,8 @@ jQuery(document).ready(function($) {
         var attachment_id = selected_option.data('attachment');
         var bg = selected_option.data('bg');
 		var preview = selected_option.data('preview');
-		$('.cs_preview a').attr('href', preview);
+		var demo_url = selected_option.data('demo');
+		$('.cs_preview a').attr('href', demo_url);
 		$('.cs_preview img').attr('src', preview);
 		if($(this).val()==''){
 			$('.cs_preview_wrapper').hide();

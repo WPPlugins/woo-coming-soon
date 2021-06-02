@@ -43,7 +43,7 @@
 
 <div class="wrap woo_cs_settings">
 
-<div id="icon-options-general"><br></div><h2><span class="dashicons-before dashicons-backup"></span>&nbsp;<?php echo $woo_cs_data['Name']; ?> (<?php echo $woo_cs_data['Version']; ?>)<?php echo ($woo_cs_pro?' '.'Pro':''); ?> - <?php _e('Settings', 'woo-coming-soon'); ?>
+<div id="icon-options-general"><br></div><h2><i class="fas fa-road"></i>&nbsp;<?php echo $woo_cs_data['Name']; ?> (<?php echo $woo_cs_data['Version']; ?>)<?php echo ($woo_cs_pro?' '.'Pro':''); ?> - <?php _e('Settings', 'woo-coming-soon'); ?>
 
 <?php $woo_cs_android_settings->ab_io_display($woo_cs_url);?>
 </h2>

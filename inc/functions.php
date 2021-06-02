@@ -1,9 +1,20 @@
 <?php
 	global $woo_cs_message_position;
+	
 	function woo_cs_plugin_links($links) { 
+	
 		global $woo_cs_premium_link, $woo_cs_pro;
-
-		$settings_link = '<a href="admin.php?page=woo_cs_settings">'.__('Settings', 'woo-coming-soon').'</a>';
+		
+		if(woo_cs_check_plugin_active_status('woocommerce/woocommerce.php')){
+			
+			$settings_link = '<a href="admin.php?page=woo_cs_settings">'.__('Settings', 'woo-coming-soon').'</a>';
+			
+		}else{
+			
+			$settings_link = '<a href="admin.php?page=woo_cs_general">'.__('Settings', 'woo-coming-soon').'</a>';
+			
+		}
+		
 		$app_link = '<a href="https://play.google.com/store/apps/details?id=woo.coming.soon" title="'.__('Get it on GooglePlay', 'woo-coming-soon').'">'.__('GooglePlay', 'woo-coming-soon').'</a>';
 		
 		if($woo_cs_pro){
@@ -376,12 +387,28 @@
 
 		
 		wp_enqueue_style( 'woo-coming-soon', $woo_cs_url.'css/admin-styles.css?t='.time(), array(), true );
-
-		if(isset($_GET['page']) && $_GET['page'] == 'woo_cs_general'){
-
-			wp_enqueue_media();
+		
+		$allowed_pages = array(
+            'woo_cs_settings',
+			'woo_cs_general'
+        );
+		
+		if(is_admin() && isset($_GET['page']) && in_array($_GET['page'], $allowed_pages)){
+			wp_enqueue_style('fontawesome', plugins_url('css/fontawesome.min.css', dirname(__FILE__)));
+	
+			wp_enqueue_script(
+				'bs-scripts',
+				plugins_url('js/bootstrap.js', dirname(__FILE__)),
+				array('jquery')
+			);
 			
+			wp_enqueue_style('bs-styles', plugins_url('css/bootstrap.css', dirname(__FILE__)));
+			
+			if($_GET['page'] == 'woo_cs_general'){
+				wp_enqueue_media();
+			}
 		}
+		
 
 		if($post_type == 'product'){
 
@@ -680,6 +707,8 @@
 					if(file_exists($current_cs_index)){
 						$coming_soon_content = file_get_contents($current_cs_index);
 					}
+					
+					
 
 
 
@@ -719,19 +748,21 @@
 							}
 						}
 					}
+					
+					
 
-					$script = "
+					$script = '
 			
-					<script>
+					<script type="text/javascript" language="javascript">
 	
-						$(document).ready(function(){
+						jQuery(document).ready(function($){
 	
-							var all_images = $('img');
+							var all_images = $("img");
 	
 							$.each(all_images, function(){
 	
-								var src = $(this).attr('src');
-								$(this).attr('src', '$wpc_asset_url'+src);
+								var src = $(this).attr("src");
+								$(this).attr("src", "'+$wpc_asset_url+'"+src);
 	
 							});
 							
@@ -739,7 +770,7 @@
 	
 					</script>
 								
-				";
+				';
 	
 				if($current_bg_url){
 	

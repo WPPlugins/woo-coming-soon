@@ -3,7 +3,7 @@
 	Plugin Name: Woo Coming Soon
 	Plugin URI: http://androidbubble.com/blog/wordpress/plugins/woo-coming-soon
 	Description: Woo Coming Soon is a great plugin to set your products to coming status. 
-	Version: 1.3.2
+	Version: 1.3.3
 	Author: Fahad Mahmood 
 	Author URI: https://www.androidbubbles.com
 	Text Domain: woo-coming-soon
@@ -14,11 +14,33 @@
 */ 
 
     require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+	
+	
 		
 	global $woo_cs_dir, $woo_cs_url, $woo_cs_data, $woo_cs_options, $woo_cs_android_settings, $woo_cs_premium_link, $woo_cs_pro, $woo_cs_message_position, $woo_cs_text_style, $woo_cs_all_plugins, $woo_cs_plugins_activated;
 	
 	$woo_cs_all_plugins = get_plugins();
 	$woo_cs_plugins_activated = apply_filters( 'active_plugins', get_option( 'active_plugins' ));	
+	
+	
+	if(!function_exists('woo_cs_check_plugin_active_status')){
+        function woo_cs_check_plugin_active_status($plugin = ''){
+
+
+            $woo_cs_active_plugins = get_site_option( 'active_sitewide_plugins' );
+            $woo_cs_active_plugins = is_array($woo_cs_active_plugins)?$woo_cs_active_plugins:array();
+            $woo_cs_network_active_plugins = is_array($woo_cs_active_plugins)?apply_filters( 'active_plugins', array_keys($woo_cs_active_plugins) ):array();
+            $woo_cs_active_plugins = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
+
+            $plugin_status = ((is_multisite() && in_array($plugin, $woo_cs_network_active_plugins))
+                ||
+                in_array($plugin, $woo_cs_active_plugins)
+            );
+
+            return $plugin_status;
+
+        }
+    }
 	
 	$woo_cs_premium_link = 'https://shop.androidbubbles.com/product/woo-coming-soon';//https://shop.androidbubble.com/products/wordpress-plugin?variant=36439508254875';//
 

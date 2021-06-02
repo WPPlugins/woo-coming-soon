@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: coming soon, coming soon page, woocommerce, products
 Requires at least: 3.0
 Tested up to: 5.7
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -55,7 +55,7 @@ To use Woo Coming Soon, you will need:
 *	FTP, SFTP or shell access to your web host
 
 == Screenshots ==
-1. Product page message / Product page button (Admin panel).
+1. Coming Soon (WordPress & WooCommerce)
 2. Add to cart in shop loop replaced by coming soon button
 3. Product page > a message to inform the users, this product is not available for purchase yet
 4. GooglePlay App - QR Code
@@ -65,6 +65,10 @@ To use Woo Coming Soon, you will need:
 8. Coming Soon message will disappear on the selected date from product page.
 9. Single Product Page Message Position - [New Feature]
 10. Show coming soon message on stock availability  base.
+11. Activate Chameleon to use coming soon pages
+12. Coming Soon pages
+13. Add custom BG image
+14. Product page message / Product page button (Admin Panel).
 
 == Frequently Asked Questions ==
 
@@ -88,11 +92,26 @@ There is a default style provided on the settings page. You can make changes in 
 
 [youtube https://youtu.be/ECtI-V82Wjs]
 
+= How Coming Soon works for website? =
+
+If your website is under construction or under maintenance, you can display a message to public users with a readymade coming soon page. Select one of the options available from dropdown. You can also apply custom background.
+
+[youtube https://youtu.be/WNi2TZDJEpQ]
+
+= If Coming Soon is enabled for the website, how can Admin still access the site? =
+
+When Coming Soon is enabled for the WordPress website, it will show Coming Soon message to only non-admin users. Admin still have access to the site both front-end and back-end after login through wp-admin.
+
+= Where can I find the settings button Coming Soon for the website? =
+
+You will find Coming Soon button for the website under General Settings.
 
 
 
 
 == Changelog ==
+= 1.3.3 =
+* Assets and languages updated.
 = 1.3.2 =
 * Compatbility with Chameleon added. [Thanks to Team Ibulb Work]
 = 1.3.1 =
@@ -142,6 +161,8 @@ There is a default style provided on the settings page. You can make changes in 
 
 
 == Upgrade Notice ==
+= 1.3.3 =
+Assets and languages updated.
 = 1.3.2 =
 Compatbility with Chameleon added.
 = 1.3.1 =

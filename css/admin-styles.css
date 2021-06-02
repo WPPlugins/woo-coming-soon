@@ -5,8 +5,8 @@
 		float:left;
 		
 	}
-	.woo_cs_settings fieldset{
-		
+	.woo_cs_settings fieldset {
+		clear: both;
 	}
 	.woo_cs_settings > h2 {
 		padding:0;
