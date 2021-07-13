@@ -396,3 +396,9 @@
 	}
 	.woo_cs_demo_pages li a img{
 	}
+	.woo_cs_settings .wp-plugins-list > div > a{
+		display:block;
+	}
+	.woo_cs_settings .wp-plugins-list a img {
+		width: 100%;
+	}

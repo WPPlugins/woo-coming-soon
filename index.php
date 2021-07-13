@@ -3,7 +3,7 @@
 	Plugin Name: Woo Coming Soon
 	Plugin URI: http://androidbubble.com/blog/wordpress/plugins/woo-coming-soon
 	Description: Woo Coming Soon is a great plugin to set your products to coming status. 
-	Version: 1.3.3
+	Version: 1.3.4
 	Author: Fahad Mahmood 
 	Author URI: https://www.androidbubbles.com
 	Text Domain: woo-coming-soon
@@ -46,7 +46,7 @@
 
 	$woo_cs_text_style = '.single-product .woo_csn_notices {
                     font-size: 18px;
-                    position: absolute;
+                    position: relative;
                     right: 0;
                     top: -60px;
                     background-color: #f0b60933;

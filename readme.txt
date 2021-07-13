@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: coming soon, coming soon page, woocommerce, products
 Requires at least: 3.0
 Tested up to: 5.7
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -110,6 +110,8 @@ You will find Coming Soon button for the website under General Settings.
 
 
 == Changelog ==
+= 1.3.4 =
+* Default CSS property position absolute reverted to relative for users convenience. [Thanks to estyedel]
 = 1.3.3 =
 * Assets and languages updated.
 = 1.3.2 =
@@ -161,6 +163,8 @@ You will find Coming Soon button for the website under General Settings.
 
 
 == Upgrade Notice ==
+= 1.3.4 =
+Default CSS property position absolute reverted to relative for users convenience.
 = 1.3.3 =
 Assets and languages updated.
 = 1.3.2 =
