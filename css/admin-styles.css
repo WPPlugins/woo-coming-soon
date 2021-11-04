@@ -402,3 +402,45 @@
 	.woo_cs_settings .wp-plugins-list a img {
 		width: 100%;
 	}
+	.variable_pricing .coming_soon_field{
+		float:left;
+		width:100%;
+		position:relative;
+	}
+	.variable_pricing .coming_soon_field label {
+		width: 90%;
+		display: inline-block;
+		position:relative;
+	}
+	.variable_pricing .coming_soon_field input {
+		float: left;
+		margin: 5px 6px 0 0 !important;
+	}
+	.woo-cs-vt{
+		float:right;
+		cursor:pointer;
+		position:absolute;
+		right:40px;
+		top:100px;
+	}
+	.woo-cs-vt i{
+		color:#FF0000D6;
+		font-size:100px;
+	}
+	.woo-cs-vt:hover i{
+		color:#F00;
+	}
+	.variable_pricing .coming_soon_field label .woo-cs-vt {
+		left: 160px;
+		top: 0;
+		text-decoration: none;
+		font-size: 12px;
+		background-color: #e81111d4;
+		color: #fff;
+		padding: 2px 12px;
+		border-radius: 2px;
+		right:auto;
+	}
+	.variable_pricing .coming_soon_field label .woo-cs-vt:hover {
+		background-color: #e81111f0;
+	}

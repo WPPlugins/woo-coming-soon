@@ -21,7 +21,7 @@
 			array_unshift($links, $settings_link, $app_link); 
 		}else{
 			if($woo_cs_premium_link){
-				$woo_cs_premium_link = '<a href="'.$woo_cs_premium_link.'" title="'.__('Go Premium', 'woo-coming-soon').'" target="_blank">'.__('Go Premium', 'woo-coming-soon').'</a>'; 
+				$woo_cs_premium_link = '<a href="'.esc_url($woo_cs_premium_link).'" title="'.__('Go Premium', 'woo-coming-soon').'" target="_blank">'.__('Go Premium', 'woo-coming-soon').'</a>'; 
 				array_unshift($links, $settings_link, $app_link, $woo_cs_premium_link); 
 			}else{
 				array_unshift($links, $settings_link, $app_link); 
@@ -239,7 +239,7 @@
 		return $states;
 	}
 	add_filter( 'display_post_states', 'woo_csn_display_archive_state' );
-	
+	//pree($woo_cs_message_position);
 	add_action( $woo_cs_message_position, 'woo_csn_wc_print_notices', 10 );
 
 	function woo_cs_sanitize_input( $input ) {
@@ -254,7 +254,7 @@
 				$new_input = sanitize_email($new_input);
 			}
 			if(stripos($new_input, 'http') || wp_http_validate_url($new_input)){
-				$new_input = esc_url($new_input);
+				$new_input = esc_url_raw($new_input);
 			}			
 		}	
 		return $new_input;
@@ -263,16 +263,16 @@
 
 	function woo_csn_wc_print_notices(){
 		global $post, $woo_cs_options, $woo_cs_text_style;
-		
+		//pree($post);
 		$_coming_soon = get_post_meta($post->ID, '_coming_soon', true);
 		$_coming_soon = ($_coming_soon?$_coming_soon:'false').'';
 			
 		$is_cs = ($post->post_status=='coming_soon' || $_coming_soon=='true');
-			
+		//pree($is_cs);	
 		if($is_cs){
 			
 
-			$product_page_style = array_key_exists('product_page_style', $woo_cs_options)?$woo_cs_options['product_page_style']:$woo_cs_text_style;
+			$product_page_style = ((array_key_exists('product_page_style', $woo_cs_options) && trim($woo_cs_options['product_page_style']))?$woo_cs_options['product_page_style']:$woo_cs_text_style);
 			
 	?>
 	<style type="text/css">
@@ -382,6 +382,59 @@
 		return $woo_cs_options;
 	}
 	
+	function woo_cs_front_scripts(){
+		
+		global $woo_cs_url, $post, $woo_cs_options;
+
+		wp_enqueue_script(
+			'woo_cs_scripts',
+			plugins_url('/js/scripts.js', dirname(__FILE__)),
+			array('jquery'),
+			time()
+		);
+		wp_enqueue_style( 'woo-cs-styles', plugins_url('/css/front-styles.css', dirname(__FILE__)), '', time() );
+		
+		$translation_array = array(
+					
+			'is_product' => (is_product()),
+			'product_url' => (is_product()?get_permalink():''),
+			'this_url' => get_permalink(),
+			'coming_soon' => array(),
+			'variable_product' => false,
+			'woo_csn_notice' => '<div class="woo_csn_notices"><strong>'.$woo_cs_options['product_page_text'].'</strong></div>',
+
+
+		);
+		
+		if(is_product()){
+			$coming_soon = array();
+			if(is_object($post) && $post->post_type=='product'){
+				$product = wc_get_product($post->ID);
+				if($product->get_type()=='variable'){
+					$translation_array['variable_product'] = true;
+					$variations = $product->get_available_variations();
+					if(!empty($variations)){
+						foreach($variations as $variation){
+							$variation_id = $variation['variation_id'];
+							if($variation_id){
+								$_coming_soon = get_post_meta($variation_id, '_coming_soon', true);
+								$coming_soon[$variation_id] = ($_coming_soon?'yes':'no');
+							}
+						}
+					}
+				}
+			}
+			if(!empty($coming_soon)){
+				$translation_array['coming_soon'] = $coming_soon;
+			}
+		}
+		
+		//pree($translation_array);exit;
+		wp_localize_script( 'woo_cs_scripts', 'woo_cs_obj', $translation_array );				
+	}
+	
+	add_action( 'wp_enqueue_scripts', 'woo_cs_front_scripts', 99 );	
+	
 	function woo_cs_admin_scripts(){
 		global $woo_cs_url, $post_type;
 
@@ -398,11 +451,11 @@
 	
 			wp_enqueue_script(
 				'bs-scripts',
-				plugins_url('js/bootstrap.js', dirname(__FILE__)),
+				plugins_url('js/bootstrap.min.js', dirname(__FILE__)),
 				array('jquery')
 			);
 			
-			wp_enqueue_style('bs-styles', plugins_url('css/bootstrap.css', dirname(__FILE__)));
+			wp_enqueue_style('bs-styles', plugins_url('css/bootstrap.min.css', dirname(__FILE__)));
 			
 			if($_GET['page'] == 'woo_cs_general'){
 				wp_enqueue_media();
@@ -841,14 +894,6 @@
 	}
 
 
-	add_action('init', function(){
-		// return;
-		// $wp_chameleon = get_option( 'wp_chameleon');
-		// pree($wp_chameleon);
-
-		// exit;
-
-	});
 	
 	function woo_cs_demo_styles(){
 		$remote_demo = 'https://androidbubble.com/html/';

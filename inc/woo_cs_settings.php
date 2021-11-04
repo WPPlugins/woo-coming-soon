@@ -60,6 +60,8 @@
 
 
 <form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+
+	<a class="woo-cs-vt" title="<?php _e('Click here to watch the video tutorial', 'woo-coming-soon'); ?>" href="https://www.youtube.com/embed/j88rJSwcDf8" target="_blank"><i class="fab fa-youtube"></i></a>
 	<?php wp_nonce_field( 'woo_cs_nonce_action', 'woo_cs_nonce_field' ); ?>
 
     
@@ -194,7 +196,7 @@
 
 <?php if(!$woo_cs_pro): ?>
 <li>
-<a href="<?php echo $woo_cs_premium_link; ?>" target="_blank"><?php _e('Go Premium', 'woo-coming-soon'); ?></a>
+<a href="<?php echo esc_url($woo_cs_premium_link); ?>" target="_blank"><?php _e('Go Premium', 'woo-coming-soon'); ?></a>
 </li>
 <?php endif; ?>
 </ul>
