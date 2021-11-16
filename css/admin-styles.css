@@ -402,10 +402,14 @@
 	.woo_cs_settings .wp-plugins-list a img {
 		width: 100%;
 	}
-	.variable_pricing .coming_soon_field{
+	.variable_pricing .coming_soon_field,
+	.variable_pricing .coming_soon_dt_field{
 		float:left;
 		width:100%;
 		position:relative;
+	}
+	.variable_pricing .coming_soon_dt_field{
+		width:100%;
 	}
 	.variable_pricing .coming_soon_field label {
 		width: 90%;
@@ -415,6 +419,9 @@
 	.variable_pricing .coming_soon_field input {
 		float: left;
 		margin: 5px 6px 0 0 !important;
+	}
+	.variable_pricing .coming_soon_dt_field input{
+		width:150px;
 	}
 	.woo-cs-vt{
 		float:right;

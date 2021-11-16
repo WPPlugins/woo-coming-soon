@@ -15,7 +15,7 @@
 			
 		}
 		
-		$app_link = '<a href="https://play.google.com/store/apps/details?id=woo.coming.soon" title="'.__('Get it on GooglePlay', 'woo-coming-soon').'">'.__('GooglePlay', 'woo-coming-soon').'</a>';
+		$app_link = '<a target="_blank" href="https://play.google.com/store/apps/details?id=woo.coming.soon" title="'.__('Get it on GooglePlay', 'woo-coming-soon').'">'.__('GooglePlay', 'woo-coming-soon').'</a>';
 		
 		if($woo_cs_pro){
 			array_unshift($links, $settings_link, $app_link); 
@@ -58,7 +58,7 @@
 		
 			global $post, $woo_cs_android_settings, $woo_cs_url, $woo_cs_options;
 
-			if($post->post_type != 'product'){
+			if(is_object($post) && isset($post->post_type) && $post->post_type != 'product'){
 				return;
 			}
 			
@@ -128,7 +128,7 @@
 		if(is_admin() && isset($_GET['action']) && $_GET['action'] == 'edit' && isset($_GET['post'])){
 			$post = get_post($_GET['post']);
 
-			if($post->post_type == 'product'){
+			if(is_object($post) && isset($post->post_type) && $post->post_type == 'product'){
 				
 				woo_cs_check_stock_status($post->ID);
 			}
@@ -139,7 +139,7 @@
 		if(is_admin() && isset($_REQUEST['action']) && $_REQUEST['action'] == 'inline-save' && isset($_REQUEST['post_ID'])){
 			$post = get_post($_REQUEST['post_ID']);
 
-			if($post->post_type == 'product'){
+			if(is_object($post) && isset($post->post_type) && $post->post_type == 'product'){
 				
 				woo_cs_check_stock_status($post->ID);
 			}
@@ -154,7 +154,7 @@
 		 $complete = '';
 		 $label = '';
 		 //pre($post);
-		 if(is_object($post) && $post->post_type == 'product'){
+		 if(is_object($post) && isset($post->post_type) && $post->post_type == 'product'){
 			  if($post->post_status == 'coming_soon'){
 				   $complete = ' selected="selected"';
 				   $label = '<span id="post-status-display"> '.woo_cs_btn_text().'</span>';
@@ -212,6 +212,18 @@
 
 				   });
                   obj_date.find('input[type="text"]').datepicker(woo_coming_soon_obj.datepicker);
+				  
+				  var csdt = setInterval(function(){
+					  if($('div.woocommerce_variable_attributes :input[name^="coming_soon_date"]').length>0){
+						  $('div.woocommerce_variable_attributes :input[name^="coming_soon_date"]').datepicker(woo_coming_soon_obj.datepicker);
+						  clearInterval(csdt);
+					  }
+				  }, 1000);
+				  $('body.post-type-product').on('click', 'div.woocommerce_variable_attributes :input[name^="coming_soon_date"]', function(){
+					  if(!$(this).hasClass('hasDatepicker')){
+						  $('div.woocommerce_variable_attributes :input[name^="coming_soon_date"]').datepicker(woo_coming_soon_obj.datepicker);
+					  }
+				  });
 
                   remove_date.on('click', function(){
 
@@ -267,7 +279,7 @@
 		$_coming_soon = get_post_meta($post->ID, '_coming_soon', true);
 		$_coming_soon = ($_coming_soon?$_coming_soon:'false').'';
 			
-		$is_cs = ($post->post_status=='coming_soon' || $_coming_soon=='true');
+		$is_cs = ((is_object($post) && isset($post->post_status) && $post->post_status=='coming_soon') || $_coming_soon=='true');
 		//pree($is_cs);	
 		if($is_cs){
 			
@@ -408,7 +420,7 @@
 		
 		if(is_product()){
 			$coming_soon = array();
-			if(is_object($post) && $post->post_type=='product'){
+			if(is_object($post) && isset($post->post_type) && $post->post_type=='product'){
 				$product = wc_get_product($post->ID);
 				if($product->get_type()=='variable'){
 					$translation_array['variable_product'] = true;
@@ -418,7 +430,16 @@
 							$variation_id = $variation['variation_id'];
 							if($variation_id){
 								$_coming_soon = get_post_meta($variation_id, '_coming_soon', true);
+								$arrival_date = array_key_exists('arrival_date', $woo_cs_options);
 								$coming_soon[$variation_id] = ($_coming_soon?'yes':'no');
+								if($arrival_date && $coming_soon[$variation_id]=='yes'){
+									$_coming_soon_date = trim(get_post_meta($variation_id, '_coming_soon_date', true));
+									$_coming_soon_time = $_coming_soon_date?strtotime($_coming_soon_date):'';
+									if(is_numeric($_coming_soon_time) && time()>$_coming_soon_time){
+										$coming_soon[$variation_id] = 'no';
+									}
+								}
+								
 							}
 						}
 					}
@@ -710,7 +731,8 @@
 				$wp_chameleon = get_option( 'wp_chameleon', array());
 				$wp_chameleon_background = get_option( 'wp_chameleon_background', array());
 				$cs_assets = array_key_exists($short, $wpc_assets_loaded) ? $wpc_assets_loaded[$short] : array();
-	
+				//pree($cs_assets);
+				
 				$wp_chameleon = (is_array($wp_chameleon) ? $wp_chameleon : array());
 				$wp_chameleon_background = (is_array($wp_chameleon_background) ? $wp_chameleon_background : array());
 
@@ -759,6 +781,9 @@
 					
 					if(file_exists($current_cs_index)){
 						$coming_soon_content = file_get_contents($current_cs_index);
+						//pree($coming_soon_content);exit;
+					}else{
+						//pree('A');exit;
 					}
 					
 					
@@ -784,6 +809,7 @@
 										"url('$base_asset')",
 
 									);
+									//pree($search_array);
 
 									$replace_array = array(
 										'href="'.$base_asset_url.'"',
@@ -798,24 +824,32 @@
 
 
 								}
+								
 							}
+							
 						}
+						//pree($coming_soon_content);exit;
 					}
 					
 					
-
-					$script = '
+				//pree($wpc_asset_url);
+				$script = '
 			
 					<script type="text/javascript" language="javascript">
-	
+						
+						
 						jQuery(document).ready(function($){
+							
+							
 	
 							var all_images = $("img");
 	
 							$.each(all_images, function(){
 	
 								var src = $(this).attr("src");
-								$(this).attr("src", "'+$wpc_asset_url+'"+src);
+								if(src.substr(0,4)!="http"){
+									$(this).attr("src", "'.$wpc_asset_url.'"+src);
+								}
 	
 							});
 							
@@ -896,7 +930,7 @@
 
 	
 	function woo_cs_demo_styles(){
-		$remote_demo = 'https://androidbubble.com/html/';
+		$remote_demo = 'http://androidbubble.com/html/';
 		global $woo_cs_dir, $woo_cs_url;
 		$demo_dir = $woo_cs_dir.'img/cs/';
 		//pree($demo_dir);

@@ -68,7 +68,7 @@
                                         <select name="cs_style" id="cs_styles" class="wcs_style">
                                             <option value=""><?php _e('Default (LIVE Website)','woo-coming-soon'); ?></option>
                                             <?php
-											$remote_demo = 'https://androidbubble.com/html/';
+											$remote_demo = 'http://androidbubble.com/html/';
                                             foreach($wpc_assets_loaded[$short] as $style_name=>$style_data){
 												
 												// pree($short);
