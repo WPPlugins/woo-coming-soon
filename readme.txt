@@ -2,8 +2,8 @@
 Contributors: fahadmahmood
 Tags: coming soon, coming soon page, woocommerce, products
 Requires at least: 3.0
-Tested up to: 5.7
-Stable tag: 1.3.7
+Tested up to: 5.8
+Stable tag: 1.3.8
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -110,6 +110,8 @@ You will find Coming Soon button for the website under General Settings.
 
 
 == Changelog ==
+= 1.3.8 =
+* Compatibility issue resolved for Call for Price for WooCommerce plugin. [Thanks to Fredayy lo][22/01/2022]
 = 1.3.7 =
 * href for product links on shop page. [Thanks to Anthony Mixides][24/11/2021]
 = 1.3.6 =
@@ -169,6 +171,8 @@ You will find Coming Soon button for the website under General Settings.
 * Sanitized input and fixed direct file access issues.
 
 == Upgrade Notice ==
+= 1.3.8 =
+Compatibility issue resolved for Call for Price for WooCommerce plugin.
 = 1.3.7 =
 href for product links on shop page.
 = 1.3.6 =

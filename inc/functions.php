@@ -38,13 +38,18 @@
 	
 	function woo_csn_woocommerce_loop_add_to_cart_link($html, $product){
 		
-		$_coming_soon = get_post_meta($product->get_id(), '_coming_soon', true);
-		$_coming_soon = ($_coming_soon?$_coming_soon:'false').'';
+		$product = (is_object($product) && property_exists($product, 'get_id')?$product:(object)array());
+		$is_cs = false;
+		
+		if(!empty($product)){
 			
-		$is_cs = ($product->get_status()=='coming_soon' || $_coming_soon=='true');
-		
-		$woo_cs_text = woo_cs_btn_text();
-		
+			$_coming_soon = get_post_meta($product->get_id(), '_coming_soon', true);
+			$_coming_soon = ($_coming_soon?$_coming_soon:'false').'';
+				
+			$is_cs = ($product->get_status()=='coming_soon' || $_coming_soon=='true');
+			
+			$woo_cs_text = woo_cs_btn_text();
+		}
 			
 		if($is_cs)
 		return '<div class="add-to-cart-button-outer"><div class="add-to-cart-button-inner"><div class="add-to-cart-button-inner2"><a href="'.get_permalink($product->get_id()).'" rel="nofollow" class="qbutton add-to-cart-button button add_to_cart_button ajax_add_to_cart">'.$woo_cs_text.'</a></div></div></div>';
@@ -92,17 +97,24 @@
 	}
 	
 	function woo_csn_disable_coming_soon_purchase( $purchasable, $product ) {
-	
-		if(function_exists('woo_cs_check_stock_status')){
-			woo_cs_check_stock_status($product->get_id());
-		}
-
-		$_coming_soon = get_post_meta($product->get_id(), '_coming_soon', true);
-		$_coming_soon = ($_coming_soon?$_coming_soon:'false').'';
+		
+		$product = (is_object($product) && property_exists($product, 'get_id')?$product:(object)array());
+		
+		$is_cs = false;
+		
+		if(!empty($product)){
 			
-		$is_cs = ($product->get_status()=='coming_soon' || $_coming_soon=='true');
-		 
-		//$product_id = $product->is_type( 'variation' ) ? $product->get_variation_id() : $product->get_id();
+			if(function_exists('woo_cs_check_stock_status')){
+				woo_cs_check_stock_status($product->get_id());
+			}
+	
+			$_coming_soon = get_post_meta($product->get_id(), '_coming_soon', true);
+			$_coming_soon = ($_coming_soon?$_coming_soon:'false').'';
+				
+			$is_cs = ($product->get_status()=='coming_soon' || $_coming_soon=='true');
+			 
+			//$product_id = $product->is_type( 'variation' ) ? $product->get_variation_id() : $product->get_id();
+		}
 	   
 		return (!$is_cs);
 	}
