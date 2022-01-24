@@ -98,7 +98,7 @@
 	
 	function woo_csn_disable_coming_soon_purchase( $purchasable, $product ) {
 		
-		$product = (is_object($product) && property_exists($product, 'get_id')?$product:(object)array());
+		$product = (is_object($product) && method_exists($product, 'get_id')?$product:(object)array());
 		
 		$is_cs = false;
 		
