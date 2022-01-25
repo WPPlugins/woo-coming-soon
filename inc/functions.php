@@ -38,7 +38,7 @@
 	
 	function woo_csn_woocommerce_loop_add_to_cart_link($html, $product){
 		
-		$product = (is_object($product) && property_exists($product, 'get_id')?$product:(object)array());
+		$product = (is_object($product) && method_exists($product, 'get_id')?$product:(object)array());
 		$is_cs = false;
 		
 		if(!empty($product)){
