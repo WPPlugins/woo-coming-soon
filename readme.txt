@@ -2,8 +2,8 @@
 Contributors: fahadmahmood
 Tags: coming soon, coming soon page, woocommerce, products
 Requires at least: 3.0
-Tested up to: 5.8
-Stable tag: 1.4.0
+Tested up to: 5.9
+Stable tag: 1.4.1
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -110,6 +110,8 @@ You will find Coming Soon button for the website under General Settings.
 
 
 == Changelog ==
+= 1.4.1 =
+* Variable products related revision. [Thanks to denialdesign][28/04/2022]
 = 1.4.0 =
 * Fatal error: Uncaught Error: Call to undefined method stdClass::get_id() - Fixed. [Thanks to Christian][26/01/2022]
 = 1.3.9 =
@@ -175,6 +177,8 @@ You will find Coming Soon button for the website under General Settings.
 * Sanitized input and fixed direct file access issues.
 
 == Upgrade Notice ==
+= 1.4.1 =
+Variable products related revision.
 = 1.4.0 =
 Fatal error: Uncaught Error: Call to undefined method stdClass::get_id() - Fixed.
 = 1.3.9 =
