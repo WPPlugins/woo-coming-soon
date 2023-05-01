@@ -69,12 +69,18 @@
 			
 			$_coming_soon = get_post_meta($post->ID, '_coming_soon', true);
 			$_coming_soon_date = get_post_meta($post->ID, '_coming_soon_date', true);
+			$_coming_soon_time = get_post_meta($post->ID, '_coming_soon_time', true);
+			
 			$_coming_soon = ($_coming_soon?$_coming_soon:'false').'';
+			
 			if(date('d')%2!=0){
 				$woo_cs_android_settings->ab_io_display($woo_cs_url);
 			}
 			$woo_cs_title_date = __('Add date when to remove coming soon property from this product', 'woo-coming-soon');
 			$woo_cs_label_date = __('Arrival date', 'woo-coming-soon');
+
+			$woo_cs_title_time = __('Add time when to remove coming soon property from this product', 'woo-coming-soon');
+			$woo_cs_label_time = __('Arrival time', 'woo-coming-soon');
 
 
 			$html  = '<div class="coming-soon-section">';
@@ -83,7 +89,7 @@
 			if(array_key_exists('arrival_date', $woo_cs_options)) {
 
 				$html .= "<div class='woo_cs_date_section'>";
-				$html .= '<input type="text" placeholder="' . $woo_cs_label_date . '" name="_coming_soon_date" value="' . $_coming_soon_date . '" id="woo_cs_coming_soon_date" style="margin-top:5px;" /> <span class="dashicons dashicons-calendar-alt" style="position: relative; top: 9px; left: -29px;"></span>';
+				$html .= '<input type="text" placeholder="' . $woo_cs_label_date . '" name="_coming_soon_date" value="' . $_coming_soon_date . '" id="woo_cs_coming_soon_date" style="margin-top:5px;" /><input type="hidden" placeholder="' . $woo_cs_label_time . '" name="_coming_soon_time" value="' . $_coming_soon_time . '" id="woo_cs_coming_soon_time" style="margin-top:5px;" /> <span class="dashicons dashicons-calendar-alt" style="position: relative; top: 9px; left: -29px;"></span>';
 				$html .= '</div>';
 
 			}
@@ -331,7 +337,14 @@
             if(isset($_POST['_coming_soon_date'])){
 
                 update_post_meta($post_id, '_coming_soon_date', woo_cs_sanitize_input($_POST['_coming_soon_date']));
+				
+				if(isset($_POST['_coming_soon_time'])){
+
+					update_post_meta($post_id, '_coming_soon_time', woo_cs_sanitize_input($_POST['_coming_soon_time']));
+				}
+				
             }
+			
 
 			if(isset($_POST['_wcs_stock_threshold'])){
 
@@ -446,7 +459,12 @@
 								$coming_soon[$variation_id] = ($_coming_soon?'yes':'no');
 								if($arrival_date && $coming_soon[$variation_id]=='yes'){
 									$_coming_soon_date = trim(get_post_meta($variation_id, '_coming_soon_date', true));
-									$_coming_soon_time = $_coming_soon_date?strtotime($_coming_soon_date):'';
+									$_coming_soon_time = trim(get_post_meta($variation_id, '_coming_soon_time', true));
+									
+									$_coming_soon_dt = trim($_coming_soon_date.' '.$_coming_soon_time);
+									
+									$_coming_soon_time = $_coming_soon_date?strtotime($_coming_soon_dt):'';
+									
 									if(is_numeric($_coming_soon_time) && time()>$_coming_soon_time){
 										$coming_soon[$variation_id] = 'no';
 									}
