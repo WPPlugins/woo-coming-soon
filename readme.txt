@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: coming soon, coming soon page, woocommerce, products
 Requires at least: 3.0
 Tested up to: 6.2
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -110,6 +110,8 @@ You will find Coming Soon button for the website under General Settings.
 
 
 == Changelog ==
+= 1.4.3 =
+* Version updated for WordPress. [24/06/2023]
 = 1.4.2 =
 * Version updated for WordPress. [02/05/2023]
 = 1.4.1 =
@@ -179,6 +181,8 @@ You will find Coming Soon button for the website under General Settings.
 * Sanitized input and fixed direct file access issues.
 
 == Upgrade Notice ==
+= 1.4.3 =
+Version updated for WordPress.
 = 1.4.2 =
 Version updated for WordPress. 
 = 1.4.1 =
