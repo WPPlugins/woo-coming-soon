@@ -421,7 +421,7 @@
 	
 	function woo_cs_front_scripts(){
 		
-		global $woo_cs_url, $post, $woo_cs_options;
+		global $woo_cs_url, $post, $woo_cs_options, $woo_cs_time;
 
 		wp_enqueue_script(
 			'woo_cs_scripts',
@@ -465,7 +465,7 @@
 									
 									$_coming_soon_time = $_coming_soon_date?strtotime($_coming_soon_dt):'';
 									
-									if(is_numeric($_coming_soon_time) && time()>$_coming_soon_time){
+									if(is_numeric($_coming_soon_time) && $woo_cs_time>$_coming_soon_time){
 										$coming_soon[$variation_id] = 'no';
 									}
 								}
@@ -572,7 +572,7 @@
 
     function woo_cs_remove_coming_soon_by_date(){
 
-        global $wpdb;
+        global $wpdb, $woo_cs_time;
         $coming_soon_args = array(
             'numberposts' => -1,
             'post_type' => 'product',
@@ -609,7 +609,7 @@
 
         $finished_date_products = array();
 
-        $current_time = time();
+        $current_time = $woo_cs_time;
 
         if(!empty($coming_soon_dates)){
             foreach($coming_soon_dates as $index => $coming_soon_date_obj){
