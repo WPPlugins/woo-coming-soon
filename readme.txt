@@ -2,8 +2,8 @@
 Contributors: fahadmahmood
 Tags: coming soon, coming soon page, woocommerce, products
 Requires at least: 3.0
-Tested up to: 6.2
-Stable tag: 1.4.4
+Tested up to: 6.5
+Stable tag: 1.4.5
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -110,6 +110,8 @@ You will find Coming Soon button for the website under General Settings.
 
 
 == Changelog ==
+= 1.4.5 =
+* Version updated for WordPress. [Thanks to jonasojczyk][05/05/2024]
 = 1.4.4 =
 * current_time('timestamp') used instead of time(). [Thanks to @fourjay][04/08/2023]
 = 1.4.3 =
@@ -183,6 +185,8 @@ You will find Coming Soon button for the website under General Settings.
 * Sanitized input and fixed direct file access issues.
 
 == Upgrade Notice ==
+= 1.4.5 =
+Version updated for WordPress.
 = 1.4.4 =
 current_time('timestamp') used instead of time().
 = 1.4.3 =

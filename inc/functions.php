@@ -269,7 +269,7 @@
 		return $states;
 	}
 	add_filter( 'display_post_states', 'woo_csn_display_archive_state' );
-	//pree($woo_cs_message_position);
+	echo ($woo_cs_message_position);
 	add_action( $woo_cs_message_position, 'woo_csn_wc_print_notices', 10 );
 
 	function woo_cs_sanitize_input( $input ) {

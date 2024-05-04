@@ -19,7 +19,7 @@
 	        'woocommerce_before_single_product' => '',
 	        'woocommerce_before_single_product_summary' => '',
 	        'woocommerce_single_product_summary' => '',
-	        'woocommerce_before_add_to_cart_form' => '',
+	        'woocommerce_before_add_to_cart_form' => array('disabled'),
 //	        'woocommerce_after_add_to_cart_form' => '',
 //	        'woocommerce_before_variations_form' => '',
 //	        'woocommerce_before_add_to_cart_button' => '',
@@ -88,8 +88,12 @@
                         foreach($product_page_hooks as $hook_key => $hook){
 
                             $selected = ($woo_css_selected_position == $hook_key ? 'selected' : '');
+							
+							$hook = is_array($hook)?$hook:array($hook);
+							
+							$disabled = (in_array('disabled', $hook) ? 'disabled' : '');
 
-                            echo "<option value='$hook_key' $selected>$hook_key</option>";
+                            echo "<option value='$hook_key' $selected $disabled>$hook_key</option>";
                         }
 
                     }
