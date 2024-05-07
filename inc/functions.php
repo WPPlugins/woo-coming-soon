@@ -269,7 +269,7 @@
 		return $states;
 	}
 	add_filter( 'display_post_states', 'woo_csn_display_archive_state' );
-	echo ($woo_cs_message_position);
+	//echo ($woo_cs_message_position);
 	add_action( $woo_cs_message_position, 'woo_csn_wc_print_notices', 10 );
 
 	function woo_cs_sanitize_input( $input ) {
@@ -284,7 +284,7 @@
 				$new_input = sanitize_email($new_input);
 			}
 			if(stripos($new_input, 'http') || wp_http_validate_url($new_input)){
-				$new_input = esc_url_raw($new_input);
+				$new_input = sanitize_url($new_input);
 			}			
 		}	
 		return $new_input;
