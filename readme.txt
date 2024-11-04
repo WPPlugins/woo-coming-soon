@@ -1,19 +1,19 @@
 ﻿=== Woo Coming Soon ===
-Contributors: fahadmahmood
-Tags: coming soon, coming soon page, woocommerce, products
+Contributors: fahadmahmood, invoicepress
+Tags: coming soon, coming soon page, woocommerce, products, maintenance
 Requires at least: 3.0
-Tested up to: 6.5
-Stable tag: 1.4.6
+Tested up to: 6.6
+Stable tag: 1.4.7
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Woo Coming Soon is a great plugin to sell your products like courses and online classes with partial payments or deposits. Your audience will be really happy with this.
+This is a great plugin to sell your products like courses and online classes with partial payments or deposits.
 
 == Description ==
 * Author: [Fahad Mahmood](https://www.androidbubbles.com/contact)
 * Project URI: <http://androidbubble.com/blog/wordpress/plugins/woo-coming-soon>
 
-Woo Coming Soon can handle all of your needs with simply one button on edit product page.
+Woo Coming Soon can handle all of your needs with simply one button on edit product page. Your audience will be really happy with this.
 
 
 Important!
