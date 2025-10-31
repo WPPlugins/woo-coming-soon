@@ -391,6 +391,7 @@
 		
 		global $woo_cs_data;
 		//pree($woo_cs_data);
+		$woo_cs_data_name = 'Coming Soon'; //$woo_cs_data['Name'];
 		add_submenu_page('woocommerce', $woo_cs_data['Name'], $woo_cs_data['Name'], 'manage_woocommerce', 'woo_cs_settings', 'woo_cs_settings');
 		
 		$title = trim(str_replace(array('Woo', 'Pro'), '', $woo_cs_data['Name']));

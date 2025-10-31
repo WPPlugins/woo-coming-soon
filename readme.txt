@@ -1,26 +1,25 @@
-﻿=== Woo Coming Soon ===
+﻿=== Products Coming Soon for WooCommerce ===
 Contributors: fahadmahmood, invoicepress
 Tags: coming soon, coming soon page, woocommerce, products, maintenance
 Requires at least: 3.0
 Tested up to: 6.8
-Stable tag: 1.4.8
+Stable tag: 1.4.9
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-This is a great plugin to sell your products like courses and online classes with partial payments or deposits.
+Display 'Coming Soon' messages for your WooCommerce products and control product availability easily.
 
 == Description ==
 * Author: [Fahad Mahmood](https://www.androidbubbles.com/contact)
-* Project URI: <http://androidbubble.com/blog/wordpress/plugins/woo-coming-soon>
+* Project URI: <https://androidbubble.com/blog/wordpress/plugins/woo-coming-soon>
 
-Woo Coming Soon can handle all of your needs with simply one button on edit product page. Your audience will be really happy with this.
-
+Easily mark WooCommerce products as 'Coming Soon' directly from the product edit page. Display custom messages, control visibility, and automatically publish products when they become available.
 
 Important!
 
 Visit my blog and suggest good features which you wana see in this plugin.
 
-[Blog][Wordpress][]: <http://androidbubble.com/blog/category/website-development/php-frameworks/wordpress>
+[Blog][Wordpress][]: <https://androidbubble.com/blog/category/website-development/php-frameworks/wordpress>
 
 
 = Tags =
@@ -44,13 +43,13 @@ Method-A:
 
 Method-B:
 
-1.	Download the Woo Coming Soon installation package and extract the files on your computer. 
-2.	Create a new directory named `Woo Coming Soon` in the `wp-content/plugins` directory of your WordPress installation. Use an FTP or SFTP client to upload the contents of your woo-coming-soon archive to the new directory that you just created on your web host.	
-3.	Log in to the WordPress Dashboard and activate the Woo Coming Soon plugin.
+1.	Download the Coming Soon Plugin installation package and extract the files on your computer. 
+2.	Create a new directory named `Coming Soon Plugin` in the `wp-content/plugins` directory of your WordPress installation. Use an FTP or SFTP client to upload the contents of your woo-coming-soon archive to the new directory that you just created on your web host.	
+3.	Log in to the WordPress Dashboard and activate the Coming Soon Plugin.
 4.	Once the plugin is activated, you can see a coming soon button on product (add/edit) page.
 
 == Installation ==
-To use Woo Coming Soon, you will need:
+To use Coming Soon Plugin, you will need:
 * 	an installed and configured copy of [WordPress][] (version 3.0 or later).
 *	FTP, SFTP or shell access to your web host
 
@@ -264,13 +263,13 @@ Sanitized input and fixed direct file access issues.
 
 = Upgrades =
 
-To *upgrade* an existing installation of Woo Coming Soon to the most recent release:
+To *upgrade* an existing installation of Coming Soon Plugin to the most recent release:
 
-1.	Download the Woo Coming Soon installation package and extract the files on your computer. 
-2.	Upload the new PHP files to `wp-content/plugins/woo-coming-soon`, overwriting any existing Woo Coming Soon files that are there.
+1.	Download the Coming Soon Plugin installation package and extract the files on your computer. 
+2.	Upload the new PHP files to `wp-content/plugins/woo-coming-soon`, overwriting any existing Coming Soon Plugin files that are there.
 3.	Log in to your WordPress administrative interface immediately in order to see whether there are any further tasks that you need to perform to complete the upgrade.
-4.	Enjoy your newer and hotter installation of Woo Coming Soon
+4.	Enjoy your newer and hotter installation of Coming Soon Plugin
 
 
 == License ==
-Woo Coming Soon is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or any later version. Woo Coming Soon is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with Woo Coming Soon. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
+Coming Soon Plugin is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or any later version. This plugin is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with this plugin. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
