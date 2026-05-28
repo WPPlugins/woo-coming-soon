@@ -2,8 +2,8 @@
 Contributors: fahadmahmood, invoicepress
 Tags: coming soon, coming soon page, woocommerce, products, maintenance
 Requires at least: 3.0
-Tested up to: 6.8
-Stable tag: 1.4.9
+Tested up to: 7.0
+Stable tag: 1.5.0
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -109,6 +109,8 @@ You will find Coming Soon button for the website under General Settings.
 
 
 == Changelog ==
+= 1.5.0 = 
+* Fix: Allow reviews for products marked as Coming Soon (props to @Sergio Castelluccio) [28/05/2026]
 = 1.4.6 =
 * Fix: After updating the plugin and viewing site the hook position is displayed in the left corner. [Thanks to @djg269 and @jonasojczyk][07/05/2024]
 = 1.4.5 =
@@ -186,6 +188,8 @@ You will find Coming Soon button for the website under General Settings.
 * Sanitized input and fixed direct file access issues.
 
 == Upgrade Notice ==
+= 1.5.0 = 
+Fix: Allow reviews for products marked as Coming Soon.
 = 1.4.6 =
 Fix: After updating the plugin and viewing site the hook position is displayed in the left corner.
 = 1.4.5 =

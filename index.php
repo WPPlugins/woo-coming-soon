@@ -3,7 +3,7 @@
 	Plugin Name: Products Coming Soon for WooCommerce
 	Plugin URI: http://androidbubble.com/blog/wordpress/plugins/woo-coming-soon
 	Description: Woo Coming Soon is a great plugin to set your products to coming status. 
-	Version: 1.4.9
+	Version: 1.5.0
 	Author: Fahad Mahmood 
 	Author URI: https://www.androidbubbles.com
 	Text Domain: woo-coming-soon
@@ -17,7 +17,10 @@
 	
 	
 		
-	global $woo_cs_dir, $woo_cs_url, $woo_cs_data, $woo_cs_options, $woo_cs_android_settings, $woo_cs_premium_link, $woo_cs_pro, $woo_cs_message_position, $woo_cs_text_style, $woo_cs_all_plugins, $woo_cs_plugins_activated, $woo_cs_time;
+	global $woo_cs_dir, $woo_cs_url, $woo_cs_data, $woo_cs_options, $woo_cs_android_settings, $woo_cs_premium_link, $woo_cs_pro, $woo_cs_message_position, $woo_cs_text_style, $woo_cs_all_plugins, $woo_cs_plugins_activated, $woo_cs_time, $woo_cs_wc_title, $woo_cs_wp_title;
+	
+
+
 	
 	$woo_cs_time = current_time('timestamp');
 	$woo_cs_all_plugins = get_plugins();
@@ -62,6 +65,9 @@
 	$woo_cs_pro =  file_exists($woo_cs_pro_file);
 
 	$woo_cs_data = get_plugin_data(__FILE__, true, false);
+	
+	$woo_cs_wc_title = trim(str_replace(array('Woo ', ' Pro', 'WooCommerce', 'Products'), array('','','WC', ''), $woo_cs_data['Name']));
+	$woo_cs_wp_title = trim(str_replace(array('Woo ', ' Pro', 'WooCommerce', 'Products'), array('','','WP', ''), $woo_cs_data['Name']));	
 	$woo_cs_options = get_option('woo_cs_options');
 	$woo_cs_options = is_array($woo_cs_options)?$woo_cs_options:array();
 	$woo_cs_options['product_page_text'] = array_key_exists('product_page_text', $woo_cs_options)?$woo_cs_options['product_page_text']:__('This product is Coming Soon!', 'woo-coming-soon');

@@ -3,7 +3,7 @@
 <?php 
 	
 	
-	global $woo_cs_data, $woo_cs_url, $woo_cs_pro, $woo_cs_premium_link, $woo_cs_all_plugins, $woo_cs_plugins_activated;
+	global $woo_cs_data, $woo_cs_url, $woo_cs_pro, $woo_cs_premium_link, $woo_cs_all_plugins, $woo_cs_plugins_activated, $woo_cs_wp_title;
 
 	$styles_working = false;
 
@@ -13,7 +13,7 @@
 
 <div class="wrap woo_cs_settings">
 
-<div id="icon-options-general"><br></div><h2><i class="fas fa-road"></i>&nbsp;<?php echo trim(str_replace('Woo', '', $woo_cs_data['Name'])); ?> (<?php echo $woo_cs_data['Version']; ?>)<?php echo ($woo_cs_pro?' '.'Pro':''); ?> - <?php _e('Settings', 'woo-coming-soon'); ?>
+<div id="icon-options-general"><br></div><h2><i class="fas fa-road"></i>&nbsp;<?php echo $woo_cs_wp_title; ?> (<?php echo $woo_cs_data['Version']; ?>)<?php echo ($woo_cs_pro?' '.'Pro':''); ?> - <?php _e('Settings', 'woo-coming-soon'); ?>
 
 
 </h2>

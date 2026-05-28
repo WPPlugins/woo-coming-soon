@@ -308,7 +308,7 @@
 	<style type="text/css">
 	
 	.single-product form.cart,
-	.single-product #tab-reviews{
+	.single-product #tab-reviews-{
 		display:none !important;
 	}
 	
@@ -389,14 +389,14 @@
 	
 	function woo_cs_admin_menu(){
 		
-		global $woo_cs_data;
+		global $woo_cs_data, $woo_cs_wc_title, $woo_cs_wp_title;
 		//pree($woo_cs_data);
-		$woo_cs_data_name = 'Coming Soon'; //$woo_cs_data['Name'];
-		add_submenu_page('woocommerce', $woo_cs_data['Name'], $woo_cs_data['Name'], 'manage_woocommerce', 'woo_cs_settings', 'woo_cs_settings');
 		
-		$title = trim(str_replace(array('Woo', 'Pro'), '', $woo_cs_data['Name']));
 		
-		add_options_page($title, $title, 'activate_plugins', 'woo_cs_general', 'woo_cs_general');
+		
+		add_submenu_page('woocommerce', $woo_cs_data['Name'], $woo_cs_wc_title, 'manage_woocommerce', 'woo_cs_settings', 'woo_cs_settings');
+		
+		add_options_page($title, $woo_cs_wp_title, 'activate_plugins', 'woo_cs_general', 'woo_cs_general');
 
 	}
 	function woo_cs_settings_update(){
