@@ -1,0 +1,31 @@
+/* Products Coming Soon for WooCommerce - admin styles */
+.woo-cs-box .description{margin:2px 0 8px}
+.woo-cs-box input[type=date],.woo-cs-box input[type=time]{max-width:48%}
+.woo-cs-pill{display:inline-block;padding:2px 8px;border-radius:10px;background:#fcf3d9;color:#6b4e00;font-size:11px;font-weight:600}
+.column-woo_coming_soon{width:12%}
+
+.woo-cs-wrap .woo-cs-title{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.woo-cs-wrap .woo-cs-title .dashicons{font-size:28px;width:28px;height:28px;color:#7f54b3}
+.woo-cs-version{font-size:12px;font-weight:400;color:#646970}
+.woo-cs-badge-pro{background:#7f54b3;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;letter-spacing:.06em}
+.woo-cs-panel{background:#fff;border:1px solid #dcdcde;border-top:0;padding:20px 24px;max-width:980px}
+.woo-cs-muted{color:#646970}
+.woo-cs-cards{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px}
+.woo-cs-card{flex:1 1 220px;border:1px solid #dcdcde;border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.woo-cs-stat{font-size:34px;font-weight:700;line-height:1.1}
+.woo-cs-stat.is-on{color:#b32d2e}
+.woo-cs-stat.is-off{color:#646970}
+.woo-cs-stat-label{color:#50575e;margin-bottom:6px}
+.woo-cs-table{max-width:640px}
+.woo-cs-media-preview img{max-width:220px;max-height:120px;display:block;margin-bottom:8px;border:1px solid #dcdcde}
+.woo-cs-media-remove{margin-left:8px;color:#b32d2e}
+.woo-cs-pro-hero{background:linear-gradient(135deg,#2a1b4d,#7f54b3);color:#fff;padding:28px;border-radius:8px;margin-bottom:20px}
+.woo-cs-pro-hero h2,.woo-cs-pro-hero p{color:#fff;margin-top:0}
+.woo-cs-features{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.woo-cs-feature{border:1px solid #dcdcde;border-radius:6px;padding:12px 16px}
+.woo-cs-feature h3{margin:0 0 6px}
+.woo-cs-feature p{margin:0;color:#50575e}
+.woo-cs-subs-tools{display:flex;gap:8px;align-items:center;margin:12px 0}
+
+/* Quick / bulk edit */
+.woo_cs_quick_edit_section .title{display:inline-block;min-width:90px}

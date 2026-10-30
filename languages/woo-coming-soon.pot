@@ -1,0 +1,659 @@
+# Copyright (C) Fahad Mahmood
+# This file is distributed under the same license as the Products Coming Soon for WooCommerce plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Products Coming Soon for WooCommerce 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woo-coming-soon\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-31 00:00+0000\n"
+"X-Domain: woo-coming-soon\n"
+
+#: includes/class-woo-cs-admin.php
+msgid "Products Coming Soon"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php includes/class-woo-cs-helpers.php
+msgid "Coming Soon"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Settings"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Go Pro"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Your site is in Coming Soon mode: visitors who are not logged in see a placeholder page. %s"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Manage"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Choose image"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Use this image"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Site Coming Soon"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Overview"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Products"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Install and activate WooCommerce to unlock the product features. Site-wide Coming Soon mode works without it."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Coming soon products"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "View in product list"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "ON"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "OFF"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Site-wide Coming Soon mode"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Configure"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Upcoming releases"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "No products are marked as coming soon yet. Open any product and tick the Coming Soon box in the Publish panel."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php pro/includes/class-woo-cs-pro-settings.php pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Product"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php pro/includes/class-woo-cs-pro-edit.php
+msgid "Arrival"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Enjoying the plugin?"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "A quick review helps a lot."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Product page message"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php includes/class-woo-cs-helpers.php
+msgid "This product is Coming Soon!"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Basic HTML is allowed. Use {date} to insert the arrival date."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Button / label text"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Replaces \"Add to cart\" in the shop and is used as the badge and admin label."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Message position"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Default"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Block themes: the message replaces the Add to Cart Form block automatically."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Options"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Enable arrival date & time (released automatically)"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Enable stock based availability"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Hide the price of coming soon products"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Show a \"Coming Soon\" badge on product images"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Message style (CSS)"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Applied on single product pages. HTML tags are stripped for safety."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Show a placeholder page to visitors while you build your store. Logged-in team members (anyone who can edit posts) still see the real site. No WordPress core file is modified."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Status"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Turn on Coming Soon mode for the whole site"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Send a 503 \"temporarily unavailable\" status (recommended for SEO)"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Heading"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php pro/includes/class-woo-cs-pro-settings.php
+msgid "Message"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php templates/site-coming-soon.php
+msgid "We are working on something great. Please check back soon."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Colours"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Background"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Text"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Background image"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Logo"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Remove"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Open site"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "You are logged in, so you will see the normal site. Use a private window to preview the placeholder."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Turn waiting visitors into customers"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Pro adds the tools stores use to build hype before a launch."
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Get Pro"
+msgstr ""
+
+#: includes/class-woo-cs-admin.php
+msgid "Pro is a plug and play add-on: upload the Pro build over this plugin and it activates itself."
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Notify me when available"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Collect visitor emails on every coming soon product and email them automatically the moment the product is released."
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Live countdown timer"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Show a ticking countdown to the arrival date on product pages, in shortcodes and on the site-wide page."
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Quick Edit & Bulk Edit"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Mark dozens of products as coming soon, or set one arrival date for all of them, straight from the product list."
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Variation level control"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Set coming soon status and arrival date on individual variations (sizes, colours) instead of the whole product."
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Per-product messages"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Override the global message for specific products, for example a teaser for your hero product."
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Subscriber manager"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Browse, filter, delete and export (CSV) your subscribers. GDPR export and erase tools are built in."
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Site mode extras"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Secret preview link, IP allow-list, launch countdown and an email capture form on the site-wide coming soon page."
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Shortcodes"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Place the coming soon message or countdown anywhere with [woo_coming_soon] and [woo_cs_countdown]."
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Before the product (top of page)"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Before the product summary (above image)"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Inside the product summary"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Start of product meta"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "End of product meta"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "Share area"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "After the product summary"
+msgstr ""
+
+#: includes/class-woo-cs-helpers.php
+msgid "After the product (bottom of page)"
+msgstr ""
+
+#: includes/class-woo-cs-product-admin.php
+msgid "Visitors can see this product but cannot buy it."
+msgstr ""
+
+#: includes/class-woo-cs-product-admin.php pro/includes/class-woo-cs-pro-edit.php
+msgid "Arrival date"
+msgstr ""
+
+#: includes/class-woo-cs-product-admin.php
+msgid "Arrival time"
+msgstr ""
+
+#: includes/class-woo-cs-product-admin.php
+msgid "The product is released automatically at this date and time (%s)."
+msgstr ""
+
+#: includes/class-woo-cs-product-admin.php
+msgid "Stock based availability"
+msgstr ""
+
+#: includes/class-woo-cs-product-admin.php
+msgid "Show coming soon when stock is at or below"
+msgstr ""
+
+#: includes/class-woo-cs-product-admin.php
+msgid "Filter by coming soon"
+msgstr ""
+
+#: includes/class-woo-cs-product-admin.php
+msgid "Coming soon: all"
+msgstr ""
+
+#: includes/class-woo-cs-site.php
+msgid "Coming Soon mode is ON"
+msgstr ""
+
+#: index.php
+msgid "Coming Soon <span class=\"count\">(%s)</span>"
+msgid_plural "Coming Soon <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro/includes/class-woo-cs-pro-edit.php
+msgid "— No change —"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-edit.php
+msgid "Mark as coming soon"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-edit.php
+msgid "Remove coming soon"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-frontend.php
+msgid "Days"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-frontend.php
+msgid "Hours"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-frontend.php
+msgid "Minutes"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-frontend.php
+msgid "Seconds"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-frontend.php
+msgid "Custom message for this product (optional)"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Get an email when it is available"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Notify me"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Thank you! We will email you as soon as it is available."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "{product_name} is now available"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Good news! {product_name} is now available.\\n\\nGet it here: {product_url}\\n\\nYou are receiving this email because you asked to be notified on {site_name}.\\nUnsubscribe: {unsubscribe_url}"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Subscribers"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Pro Settings"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Product pages"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Features"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Show a live countdown when a product has an arrival date"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Show the \"Notify me\" email form"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Form heading"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Button text"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Success message"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Release email"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Subject"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Placeholders: {product_name} {product_url} {site_name} {unsubscribe_url}. Keep {unsubscribe_url} in the message."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Site-wide Coming Soon mode extras"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Launch countdown"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Shown as a countdown on the placeholder page."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Email capture"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Collect emails on the placeholder page and notify everyone when Coming Soon mode is turned off"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Secret preview link"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Generate a new key"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Share this link with clients or testers. They see the real site for 30 days."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "IP allow-list"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "One IP address per line. These visitors always see the real site."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Data"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Uninstall"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Delete all subscriber data when the plugin is deleted"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Filter by product"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "All products"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Filter"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Export CSV"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Email"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Subscribed"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Notified"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "No subscribers yet."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Delete this subscriber?"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "Delete"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-settings.php
+msgid "%s subscriber"
+msgid_plural "%s subscribers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Whole site (launch)"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Product #%d"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Sending..."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Available now! Reload the page."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Email address"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "you@example.com"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "This product is not available for notifications."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Notifications are not available right now."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Too many requests. Please try again later."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "This unsubscribe link is not valid."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Invalid link"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "You have been unsubscribed and will not receive further emails."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Unsubscribed"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "If you use the \"Notify me\" form, the email address a visitor enters is stored on this site together with the product and the date, solely to send a single email when the product becomes available. Visitors can unsubscribe through the link in that email. Addresses are included in WordPress personal data exports and erasure requests."
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Coming Soon subscriptions"
+msgstr ""
+
+#: pro/includes/class-woo-cs-pro-subscribers.php
+msgid "Subscribed (UTC)"
+msgstr ""

@@ -1,101 +1,117 @@
-<?php 
-/*
-	Plugin Name: Products Coming Soon for WooCommerce
-	Plugin URI: http://androidbubble.com/blog/wordpress/plugins/woo-coming-soon
-	Description: Woo Coming Soon is a great plugin to set your products to coming status. 
-	Version: 1.5.0
-	Author: Fahad Mahmood 
-	Author URI: https://www.androidbubbles.com
-	Text Domain: woo-coming-soon
-	Domain Path: /languages/
-	License: GPL2
-	
-	Woo Coming Soon is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or any later version. Woo Coming Soon is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with Woo Coming Soon. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
-*/ 
+<?php
+/**
+ * Plugin Name:       Products Coming Soon for WooCommerce
+ * Plugin URI:        https://androidbubble.com/blog/wordpress/plugins/woo-coming-soon
+ * Description:       Mark WooCommerce products as "Coming Soon", release them automatically on a date or by stock level, and put your whole site in Coming Soon mode.
+ * Version:           2.0.0
+ * Requires at least: 6.0
+ * Tested up to:      7.1
+ * Requires PHP:      7.4
+ * Author:            Fahad Mahmood
+ * Author URI:        https://www.androidbubbles.com
+ * Text Domain:       woo-coming-soon
+ * Domain Path:       /languages
+ * License:           GPL v2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * WC requires at least: 7.0
+ *
+ * Products Coming Soon for WooCommerce is free software: you can redistribute it
+ * and/or modify it under the terms of the GNU General Public License as published
+ * by the Free Software Foundation, either version 2 of the License, or any later
+ * version. It is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU General Public License for more details.
+ *
+ * NOTE: this file must stay named index.php. Existing installations reference
+ * "woo-coming-soon/index.php" in their active plugins list.
+ *
+ * @package WooComingSoon
+ */
 
-    require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
-	
-	
-		
-	global $woo_cs_dir, $woo_cs_url, $woo_cs_data, $woo_cs_options, $woo_cs_android_settings, $woo_cs_premium_link, $woo_cs_pro, $woo_cs_message_position, $woo_cs_text_style, $woo_cs_all_plugins, $woo_cs_plugins_activated, $woo_cs_time, $woo_cs_wc_title, $woo_cs_wp_title;
-	
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
+define( 'WOO_CS_VERSION', '2.0.0' );
+define( 'WOO_CS_FILE', __FILE__ );
+define( 'WOO_CS_PATH', plugin_dir_path( __FILE__ ) );
+define( 'WOO_CS_URL', plugin_dir_url( __FILE__ ) );
+define( 'WOO_CS_BASENAME', plugin_basename( __FILE__ ) );
 
-	
-	$woo_cs_time = current_time('timestamp');
-	$woo_cs_all_plugins = get_plugins();
-	$woo_cs_plugins_activated = apply_filters( 'active_plugins', get_option( 'active_plugins' ));	
-	
-	
-	if(!function_exists('woo_cs_check_plugin_active_status')){
-        function woo_cs_check_plugin_active_status($plugin = ''){
+/**
+ * Plug and play Pro: if the pro/ directory exists, Pro features are loaded.
+ * Without it (e.g. the WordPress.org build) only the free features run.
+ */
+define( 'WOO_CS_PRO', is_readable( WOO_CS_PATH . 'pro/woo_cs_pro.php' ) );
 
+require_once WOO_CS_PATH . 'includes/class-woo-cs-helpers.php';
+require_once WOO_CS_PATH . 'includes/class-woo-cs-cron.php';
+require_once WOO_CS_PATH . 'includes/class-woo-cs-upgrade.php';
+require_once WOO_CS_PATH . 'includes/class-woo-cs-products.php';
+require_once WOO_CS_PATH . 'includes/class-woo-cs-site.php';
 
-            $woo_cs_active_plugins = get_site_option( 'active_sitewide_plugins' );
-            $woo_cs_active_plugins = is_array($woo_cs_active_plugins)?$woo_cs_active_plugins:array();
-            $woo_cs_network_active_plugins = is_array($woo_cs_active_plugins)?apply_filters( 'active_plugins', array_keys($woo_cs_active_plugins) ):array();
-            $woo_cs_active_plugins = apply_filters( 'active_plugins', get_option( 'active_plugins' ) );
+if ( is_admin() ) {
+	require_once WOO_CS_PATH . 'includes/class-woo-cs-product-admin.php';
+	require_once WOO_CS_PATH . 'includes/class-woo-cs-admin.php';
+}
 
-            $plugin_status = ((is_multisite() && in_array($plugin, $woo_cs_network_active_plugins))
-                ||
-                in_array($plugin, $woo_cs_active_plugins)
-            );
+register_activation_hook( __FILE__, array( 'Woo_CS_Upgrade', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Woo_CS_Upgrade', 'deactivate' ) );
 
-            return $plugin_status;
-
-        }
-    }
-	
-	$woo_cs_premium_link = 'https://shop.androidbubbles.com/product/woo-coming-soon';//https://shop.androidbubble.com/products/wordpress-plugin?variant=36439508254875';//
-
-	$woo_cs_text_style = '.single-product .woo_csn_notices {
-							font-size: 18px;
-							right: 0;
-							background-color: #f0b60933;
-							padding: 10px 40px;
-							color: #643c2c;
-							border-bottom: 1px solid #643c2c80;
-							margin: 0 0 10px;
-						}';
-					
-	$woo_cs_dir = plugin_dir_path( __FILE__ );
-	$woo_cs_url = plugin_dir_url( __FILE__ );
-
-	$woo_cs_pro_file = $woo_cs_dir . '/pro/woo_cs_pro.php';
-	$woo_cs_pro =  file_exists($woo_cs_pro_file);
-
-	$woo_cs_data = get_plugin_data(__FILE__, true, false);
-	
-	$woo_cs_wc_title = trim(str_replace(array('Woo ', ' Pro', 'WooCommerce', 'Products'), array('','','WC', ''), $woo_cs_data['Name']));
-	$woo_cs_wp_title = trim(str_replace(array('Woo ', ' Pro', 'WooCommerce', 'Products'), array('','','WP', ''), $woo_cs_data['Name']));	
-	$woo_cs_options = get_option('woo_cs_options');
-	$woo_cs_options = is_array($woo_cs_options)?$woo_cs_options:array();
-	$woo_cs_options['product_page_text'] = array_key_exists('product_page_text', $woo_cs_options)?$woo_cs_options['product_page_text']:__('This product is Coming Soon!', 'woo-coming-soon');
-	$woo_cs_message_position = (array_key_exists('product_page_position', $woo_cs_options) && $woo_cs_options['product_page_position'] ? $woo_cs_options['product_page_position'] : 'woocommerce_before_single_product');
-
-	include('inc/functions.php');
-
-	if($woo_cs_pro){
-		include_once($woo_cs_pro_file);
-	}else{
-		add_filter( 'manage_product_posts_columns' , 'woo_cs_custom_columns_title' );
+// Declare compatibility with WooCommerce High-Performance Order Storage and Cart/Checkout blocks.
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', WOO_CS_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', WOO_CS_FILE, true );
+		}
 	}
-		
-	include('io/functions-inner.php');
-	$rest_api_url = 'woo-cs-settings/v1';
-	if(class_exists('QR_Code_Settings_WOOCS')){
-		$woo_cs_android_settings = new QR_Code_Settings_WOOCS($woo_cs_dir, $woo_cs_url, $rest_api_url);
-	}else{
-		$woo_cs_android_settings = array();
+);
+
+/**
+ * Boot the plugin once all plugins (including WooCommerce) are loaded.
+ */
+function woo_cs_boot() {
+	load_plugin_textdomain( 'woo-coming-soon', false, dirname( WOO_CS_BASENAME ) . '/languages' );
+
+	Woo_CS_Cron::init();
+	Woo_CS_Upgrade::init();
+	new Woo_CS_Site();
+
+	if ( Woo_CS_Helpers::wc_active() ) {
+		new Woo_CS_Products();
+		add_action( 'init', 'woo_cs_register_legacy_status' );
 	}
 
+	if ( is_admin() ) {
+		new Woo_CS_Admin();
+		if ( Woo_CS_Helpers::wc_active() ) {
+			new Woo_CS_Product_Admin();
+		}
+	}
 
-	
-	
-	if(is_admin()){
-		add_action( 'admin_menu', 'woo_cs_admin_menu' );
-		add_action( 'admin_enqueue_scripts', 'woo_cs_admin_scripts', 99 );
-		$plugin = plugin_basename(__FILE__); 
-		add_filter("plugin_action_links_$plugin", 'woo_cs_plugin_links' );		
-	}	
-	
+	if ( WOO_CS_PRO ) {
+		require_once WOO_CS_PATH . 'pro/woo_cs_pro.php';
+	}
+}
+add_action( 'plugins_loaded', 'woo_cs_boot', 20 );
+
+/**
+ * Products saved by older versions may carry the custom "coming_soon" post
+ * status. Keep it registered so they keep working.
+ */
+function woo_cs_register_legacy_status() {
+	register_post_status(
+		'coming_soon',
+		array(
+			'label'                     => Woo_CS_Helpers::button_text(),
+			'public'                    => true,
+			'exclude_from_search'       => true,
+			'show_in_admin_all_list'    => true,
+			'show_in_admin_status_list' => true,
+			/* translators: %s: number of products */
+			'label_count'               => _n_noop( 'Coming Soon <span class="count">(%s)</span>', 'Coming Soon <span class="count">(%s)</span>', 'woo-coming-soon' ),
+		)
+	);
+}

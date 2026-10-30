@@ -1,0 +1,14 @@
+/* Products Coming Soon for WooCommerce - storefront styles */
+.woo_csn_notices{margin:0 0 1em}
+.single-product .variations_form .woo_csn_notices,
+.single-product .single_variation .woo_csn_notices{
+	font-size:14px;background-color:#cd2653eb;padding:10px 20px;color:#fff;
+	border:1px solid #cd2653;margin:10px 0;border-radius:4px;width:auto;float:none
+}
+.woo_cs_button{cursor:pointer}
+.woo_cs_badge{
+	position:absolute;top:.6em;left:.6em;z-index:9;padding:.25em .7em;border-radius:3px;
+	background:#111827;color:#fff;font-size:.75em;font-weight:600;line-height:1.5;text-transform:uppercase;letter-spacing:.04em
+}
+.single-product .woo_cs_badge{top:1em;left:1em}
+.woocommerce div.product div.images{position:relative}
