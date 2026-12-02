@@ -3,7 +3,7 @@ Contributors: fahadmahmood, invoicepress
 Tags: coming soon, woocommerce, pre-launch, upcoming products, maintenance mode
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -94,6 +94,9 @@ No. The free plugin makes no external requests. Pro stores subscriber emails in 
 
 == Changelog ==
 
+= 2.0.2 =
+* New: Coming Soon can be edited from the WooCommerce mobile app. The custom fields coming_soon (yes/no), coming_soon_date and coming_soon_time are exposed on products in the WooCommerce REST API, with the usual permission checks.
+
 = 2.0.1 =
 * Improved the readme wording and the plugin short description (137 characters).
 * Refined the readme tags to five relevant ones, replacing "product availability" with "upcoming products".
@@ -122,6 +125,9 @@ No. The free plugin makes no external requests. Pro stores subscriber emails in 
 Older changelog entries are available in the plugin's previous releases.
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+Adds Coming Soon custom fields to the WooCommerce REST API for the mobile app.
 
 = 2.0.1 =
 Clearer plugin description and tags for easier discovery on WordPress.org. No functional changes.

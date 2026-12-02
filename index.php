@@ -3,7 +3,7 @@
  * Plugin Name:       Products Coming Soon for WooCommerce
  * Plugin URI:        https://androidbubble.com/blog/wordpress/plugins/woo-coming-soon
  * Description:       Show WooCommerce products as "Coming Soon", release them automatically by date or stock level, or put your whole store in Coming Soon mode.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      7.4
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WOO_CS_VERSION', '2.0.1' );
+define( 'WOO_CS_VERSION', '2.0.2' );
 define( 'WOO_CS_FILE', __FILE__ );
 define( 'WOO_CS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WOO_CS_URL', plugin_dir_url( __FILE__ ) );
@@ -49,6 +49,7 @@ require_once WOO_CS_PATH . 'includes/class-woo-cs-cron.php';
 require_once WOO_CS_PATH . 'includes/class-woo-cs-upgrade.php';
 require_once WOO_CS_PATH . 'includes/class-woo-cs-products.php';
 require_once WOO_CS_PATH . 'includes/class-woo-cs-site.php';
+require_once WOO_CS_PATH . 'includes/class-woo-cs-rest.php';
 
 if ( is_admin() ) {
 	require_once WOO_CS_PATH . 'includes/class-woo-cs-product-admin.php';
@@ -81,6 +82,7 @@ function woo_cs_boot() {
 
 	if ( Woo_CS_Helpers::wc_active() ) {
 		new Woo_CS_Products();
+		new Woo_CS_Rest();
 		add_action( 'init', 'woo_cs_register_legacy_status' );
 	}
 
