@@ -1,18 +1,18 @@
 === Products Coming Soon for WooCommerce ===
 Contributors: fahadmahmood, invoicepress
-Tags: coming soon, woocommerce, pre-launch, upcoming products, maintenance mode
+Tags: coming soon, woocommerce, pre-launch, product availability, maintenance mode
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show WooCommerce products as Coming Soon, release them automatically by date or stock level, or put your whole store in Coming Soon mode.
+Mark WooCommerce products as Coming Soon, release them automatically on a date or by stock level, or put your whole site in Coming Soon mode.
 
 == Description ==
 
-**Products Coming Soon for WooCommerce** lets customers see products before they can buy them. Tick one box on a product and the Add to Cart button is replaced by a "Coming Soon" message in the shop, on the product page and in block themes.
+**Products Coming Soon for WooCommerce** lets customers see products before they can buy them. Tick one box on a product, and the Add to Cart button is replaced by a "Coming Soon" message, in the shop, on the product page, and in block themes too.
 
 = Free features =
 
@@ -29,7 +29,7 @@ Show WooCommerce products as Coming Soon, release them automatically by date or 
 
 = Pro features =
 
-The Pro build adds a `pro` folder to the plugin. When the folder is present, Pro features switch on automatically; without it, the free features work as usual.
+The Pro build adds a `pro` folder to the plugin. It is plug and play: when the folder exists Pro features switch on, and without it the free features run as usual.
 
 * **"Notify me when available"** email capture with automatic release emails and one-click unsubscribe.
 * **Live countdown timer** on product pages and the site-wide page.
@@ -94,13 +94,8 @@ No. The free plugin makes no external requests. Pro stores subscriber emails in 
 
 == Changelog ==
 
-= 2.0.2 =
-* New: Coming Soon can be edited from the WooCommerce mobile app. The custom fields coming_soon (yes/no), coming_soon_date and coming_soon_time are exposed on products in the WooCommerce REST API, with the usual permission checks.
-
-= 2.0.1 =
-* Improved the readme wording and the plugin short description (137 characters).
-* Refined the readme tags to five relevant ones, replacing "product availability" with "upcoming products".
-* Updated the plugin header description to match the readme.
+= 2.0.3 =
+* New: the WooCommerce mobile app Custom Fields now always list coming_soon (yes/no), coming_soon_date (YYYY-MM-DD) and coming_soon_time (HH:MM) for every product, and saving them updates the product.
 
 = 2.0.0 =
 * Rebuilt from the ground up for WordPress 7.1 and current WooCommerce.
@@ -125,12 +120,6 @@ No. The free plugin makes no external requests. Pro stores subscriber emails in 
 Older changelog entries are available in the plugin's previous releases.
 
 == Upgrade Notice ==
-
-= 2.0.2 =
-Adds Coming Soon custom fields to the WooCommerce REST API for the mobile app.
-
-= 2.0.1 =
-Clearer plugin description and tags for easier discovery on WordPress.org. No functional changes.
 
 = 2.0.0 =
 Major security and compatibility release. The companion mobile app API has been removed. Back up before updating.

@@ -1,10 +1,19 @@
 <?php
 /**
- * Exposes Coming Soon as plain custom fields (no leading underscore) in the WooCommerce REST API,
- * so they can be edited from the WooCommerce mobile apps (Custom Fields).
+ * Exposes Coming Soon as custom fields of the WooCommerce REST API, so it can be
+ * edited from the official WooCommerce mobile apps (Custom Fields section).
  *
- * Keys: coming_soon (yes/no), coming_soon_date (YYYY-MM-DD), coming_soon_time (HH:MM).
- * Writes go through the normal WooCommerce REST permission check, plus edit_post on the product.
+ * The stored keys stay private (_coming_soon, _coming_soon_date, _coming_soon_time),
+ * because WooCommerce hides underscore-prefixed meta from the API. This class adds
+ * three virtual, always-present custom fields to every product response and maps
+ * them back to the private keys on save:
+ *
+ *   coming_soon       yes / no
+ *   coming_soon_date  YYYY-MM-DD (empty = no arrival date)
+ *   coming_soon_time  HH:MM      (empty = no arrival time)
+ *
+ * Authentication and permissions are WooCommerce's own: only users who may edit
+ * the product can change these fields. Nothing is registered outside WooCommerce.
  *
  * @package WooComingSoon
  */
@@ -15,77 +24,140 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Woo_CS_Rest {
 
-	const MAP = array(
-		'coming_soon'      => '_coming_soon',
-		'coming_soon_date' => '_coming_soon_date',
-		'coming_soon_time' => '_coming_soon_time',
-	);
+	const KEYS = array( 'coming_soon', 'coming_soon_date', 'coming_soon_time' );
 
 	public function __construct() {
-		add_filter( 'woocommerce_rest_prepare_product_object', array( $this, 'add_fields' ), 10, 2 );
-		add_action( 'woocommerce_rest_insert_product_object', array( $this, 'save_fields' ), 20, 2 );
+		add_filter( 'woocommerce_rest_prepare_product_object', array( $this, 'add_fields' ), 10, 3 );
+		add_filter( 'woocommerce_rest_pre_insert_product_object', array( $this, 'save_fields' ), 10, 3 );
+		add_action( 'woocommerce_rest_insert_product_object', array( $this, 'after_save' ), 10, 3 );
 	}
 
+	/**
+	 * Add the three fields to the meta_data array of a product response.
+	 *
+	 * @param WP_REST_Response $response Response.
+	 * @param WC_Product       $product  Product.
+	 */
 	public function add_fields( $response, $product ) {
 		if ( ! $response instanceof WP_REST_Response || ! $product instanceof WC_Product ) {
 			return $response;
 		}
-		$id = $product->get_id();
-		if ( ! current_user_can( 'edit_post', $id ) ) {
+		$data = $response->get_data();
+		if ( ! is_array( $data ) ) {
 			return $response;
 		}
-		$data = $response->get_data();
-		if ( ! isset( $data['meta_data'] ) || ! is_array( $data['meta_data'] ) ) {
-			$data['meta_data'] = array();
+
+		$id   = $product->get_id();
+		$meta = isset( $data['meta_data'] ) && is_array( $data['meta_data'] ) ? $data['meta_data'] : array();
+
+		// Drop stray public copies of these keys so the app never shows duplicates.
+		$meta = array_values(
+			array_filter(
+				$meta,
+				static function ( $item ) {
+					$key = is_object( $item ) && method_exists( $item, 'get_data' ) ? ( $item->get_data()['key'] ?? '' ) : ( $item['key'] ?? '' );
+					return ! in_array( $key, Woo_CS_Rest::KEYS, true );
+				}
+			)
+		);
+
+		$on   = Woo_CS_Helpers::meta_true( $product->get_meta( '_coming_soon', true, 'edit' ) );
+		$date = Woo_CS_Helpers::normalize_date( $product->get_meta( '_coming_soon_date', true, 'edit' ) );
+		$time = Woo_CS_Helpers::normalize_time( $product->get_meta( '_coming_soon_time', true, 'edit' ) );
+
+		$values = array(
+			'coming_soon'      => $on ? 'yes' : 'no',
+			'coming_soon_date' => $date,
+			'coming_soon_time' => $time,
+		);
+		foreach ( $values as $key => $value ) {
+			$meta[] = array(
+				'id'    => $this->meta_id( $product, '_' . $key ),
+				'key'   => $key,
+				'value' => $value,
+			);
 		}
-		$on = Woo_CS_Helpers::meta_true( get_post_meta( $id, '_coming_soon', true ) );
-		$data['meta_data'][] = array( 'id' => 0, 'key' => 'coming_soon', 'value' => $on ? 'yes' : 'no' );
-		$data['meta_data'][] = array( 'id' => 0, 'key' => 'coming_soon_date', 'value' => Woo_CS_Helpers::normalize_date( get_post_meta( $id, '_coming_soon_date', true ) ) );
-		$data['meta_data'][] = array( 'id' => 0, 'key' => 'coming_soon_time', 'value' => Woo_CS_Helpers::normalize_time( get_post_meta( $id, '_coming_soon_time', true ) ) );
+
+		$data['meta_data'] = $meta;
 		$response->set_data( $data );
 		return $response;
 	}
 
-	public function save_fields( $product, $request ) {
-		$id   = $product->get_id();
-		$meta = $request->get_param( 'meta_data' );
-		if ( ! $id || ! is_array( $meta ) || ! current_user_can( 'edit_post', $id ) ) {
-			return;
+	/**
+	 * Read the three fields from the request and store them in the private keys.
+	 *
+	 * @param WC_Product      $product  Product about to be saved.
+	 * @param WP_REST_Request $request  Request.
+	 * @param bool            $creating True when creating.
+	 */
+	public function save_fields( $product, $request, $creating ) {
+		if ( ! $product instanceof WC_Product || ! $request instanceof WP_REST_Request ) {
+			return $product;
 		}
-		$found = array();
-		foreach ( $meta as $item ) {
-			if ( is_array( $item ) && isset( $item['key'], $item['value'] ) && isset( self::MAP[ $item['key'] ] ) ) {
-				$found[ $item['key'] ] = is_scalar( $item['value'] ) ? sanitize_text_field( (string) $item['value'] ) : '';
-			}
-		}
-		if ( ! $found ) {
-			return;
+		$items = $request->get_param( 'meta_data' );
+		if ( ! is_array( $items ) ) {
+			return $product;
 		}
 
-		if ( isset( $found['coming_soon'] ) ) {
-			$on = in_array( strtolower( $found['coming_soon'] ), array( '1', 'yes', 'true', 'on' ), true );
-			update_post_meta( $id, '_coming_soon', $on ? 'true' : 'false' );
+		$incoming = array();
+		foreach ( $items as $item ) {
+			if ( is_array( $item ) && isset( $item['key'] ) && in_array( $item['key'], self::KEYS, true ) ) {
+				$incoming[ $item['key'] ] = isset( $item['value'] ) && is_scalar( $item['value'] ) ? trim( (string) $item['value'] ) : '';
+			}
 		}
-		if ( isset( $found['coming_soon_date'] ) ) {
-			$date = Woo_CS_Helpers::normalize_date( $found['coming_soon_date'] );
+		if ( ! $incoming ) {
+			return $product;
+		}
+
+		// WooCommerce already queued these as public meta: remove that copy.
+		foreach ( self::KEYS as $key ) {
+			$product->delete_meta_data( $key );
+		}
+
+		if ( isset( $incoming['coming_soon'] ) ) {
+			$product->update_meta_data( '_coming_soon', Woo_CS_Helpers::meta_true( $incoming['coming_soon'] ) ? 'true' : 'false' );
+		}
+
+		if ( isset( $incoming['coming_soon_date'] ) ) {
+			$date = Woo_CS_Helpers::normalize_date( $incoming['coming_soon_date'] );
 			if ( '' === $date ) {
-				delete_post_meta( $id, '_coming_soon_date' );
-				delete_post_meta( $id, '_coming_soon_time' );
+				$product->delete_meta_data( '_coming_soon_date' );
+				$product->delete_meta_data( '_coming_soon_time' );
 			} else {
-				update_post_meta( $id, '_coming_soon_date', $date );
-				$time = isset( $found['coming_soon_time'] ) ? Woo_CS_Helpers::normalize_time( $found['coming_soon_time'] ) : (string) get_post_meta( $id, '_coming_soon_time', true );
-				update_post_meta( $id, '_coming_soon_time', $time );
+				$product->update_meta_data( '_coming_soon_date', $date );
 			}
-		} elseif ( isset( $found['coming_soon_time'] ) ) {
-			update_post_meta( $id, '_coming_soon_time', Woo_CS_Helpers::normalize_time( $found['coming_soon_time'] ) );
 		}
 
-		// WooCommerce saved the public keys as real meta; remove them so only the protected keys remain.
-		foreach ( array_keys( self::MAP ) as $key ) {
-			delete_post_meta( $id, $key );
+		if ( isset( $incoming['coming_soon_time'] ) && '' !== Woo_CS_Helpers::normalize_date( $product->get_meta( '_coming_soon_date', true, 'edit' ) ) ) {
+			$time = Woo_CS_Helpers::normalize_time( $incoming['coming_soon_time'] );
+			if ( '' === $time ) {
+				$product->delete_meta_data( '_coming_soon_time' );
+			} else {
+				$product->update_meta_data( '_coming_soon_time', $time );
+			}
 		}
 
+		return $product;
+	}
+
+	/**
+	 * Refresh caches and the release schedule once the product is saved.
+	 */
+	public function after_save( $product ) {
+		if ( ! $product instanceof WC_Product ) {
+			return;
+		}
 		Woo_CS_Helpers::flush_cache();
-		Woo_CS_Cron::schedule_release( $id );
+		Woo_CS_Cron::schedule_release( $product->get_id() );
+	}
+
+	private function meta_id( $product, $key ) {
+		foreach ( $product->get_meta_data() as $meta ) {
+			$d = $meta->get_data();
+			if ( isset( $d['key'], $d['id'] ) && $key === $d['key'] ) {
+				return (int) $d['id'];
+			}
+		}
+		return 0;
 	}
 }
