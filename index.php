@@ -3,7 +3,7 @@
  * Plugin Name:       Products Coming Soon for WooCommerce
  * Plugin URI:        https://androidbubble.com/blog/wordpress/plugins/woo-coming-soon
  * Description:       Mark WooCommerce products as "Coming Soon", release them automatically on a date or by stock level, and put your whole site in Coming Soon mode.
- * Version:           2.0.3
+ * Version:           2.0.4
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      7.4
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WOO_CS_VERSION', '2.0.3' );
+define( 'WOO_CS_VERSION', '2.0.4' );
 define( 'WOO_CS_FILE', __FILE__ );
 define( 'WOO_CS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WOO_CS_URL', plugin_dir_url( __FILE__ ) );

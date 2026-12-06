@@ -3,7 +3,7 @@ Contributors: fahadmahmood, invoicepress
 Tags: coming soon, woocommerce, pre-launch, product availability, maintenance mode
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -94,6 +94,10 @@ No. The free plugin makes no external requests. Pro stores subscriber emails in 
 
 == Changelog ==
 
+= 2.0.4 =
+* New: you can set a product as Coming Soon directly from the WooCommerce mobile app through its Custom Fields: coming_soon (yes/no), coming_soon_date (YYYY-MM-DD) and coming_soon_time (HH:MM).
+* Thanks to the support forum thread that suggested this feature.
+
 = 2.0.3 =
 * New: the WooCommerce mobile app Custom Fields now always list coming_soon (yes/no), coming_soon_date (YYYY-MM-DD) and coming_soon_time (HH:MM) for every product, and saving them updates the product.
 
@@ -120,6 +124,9 @@ No. The free plugin makes no external requests. Pro stores subscriber emails in 
 Older changelog entries are available in the plugin's previous releases.
 
 == Upgrade Notice ==
+
+= 2.0.4 =
+New feature: manage Coming Soon products from the WooCommerce mobile app using the coming_soon, coming_soon_date and coming_soon_time custom fields. Safe to update.
 
 = 2.0.0 =
 Major security and compatibility release. The companion mobile app API has been removed. Back up before updating.
